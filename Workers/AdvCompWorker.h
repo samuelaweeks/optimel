@@ -11,6 +11,7 @@
 
 @interface AdvCompWorker : FileWorker {
 
+	int fileSizeOptimized;	
 }
 
 @end
