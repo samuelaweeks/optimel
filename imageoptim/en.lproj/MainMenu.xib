@@ -578,7 +578,7 @@
 									<string key="NSClassName">NSImage</string>
 									<string key="NSResourceName">NSRefreshTemplate</string>
 								</object>
-								<string key="NSAlternateContents">Run optimisations again</string>
+								<string key="NSAlternateContents">Run optimizations again</string>
 								<string key="NSKeyEquivalent">r</string>
 							</object>
 						</object>
