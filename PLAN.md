@@ -255,6 +255,29 @@ Grouped by what each one solves. **Bold** items are the highest value for the ef
 | **M4** | Compare view, resize, format conversion, presets | Export features for creatives |
 | **M5** | Watch folders, Shortcuts, Quick Action, Share extension, reports | Workflow integration |
 
+## Progress
+
+- **M0 — done** (PR #1). Builds on Xcode 27 as a universal app. PNGOUT is replaced by OxiPNG Zopfli.
+- **M1 — done** (PR #2). Saves to an `Optimized/` folder by default, with atomic writes and a suffix.
+- **M2 — done** (PR #3). Settings sidebar, explained effort levels, CLI options, Pause/Stop/Clear.
+- **M3 — metadata done** (PR #4):
+  - **How it works.** The optimisers now strip everything. A final pass then puts back what the user chose, copied from the original: segments and chunks are spliced, with no re-encode.
+  - **Sidebar toggles:**
+    - colour profile (on)
+    - copyright & captions (on)
+    - camera & capture details (off)
+    - location (off)
+  - **Always kept:** orientation, resolution (DPI) and HDR content.
+  - **Always removed:** thumbnails, maker notes, serial numbers, edit history and app-private data.
+  - **Fixes rotation loss** (#132, #82): orientation is never stripped.
+  - **Location data** (#429) is off by default, and is kept only when chosen.
+  - **HDR gain maps** (#479): ISO 21496-1, Ultra HDR and Apple JPEGs keep their gain map, with the MPF offsets rewritten. Motion Photos keep their video.
+  - **APNG** (#104, #267): detected. Only OxiPNG runs on it; Pngquant, Pngcrush and AdvPNG would flatten it to one frame.
+  - **AdvPNG and Pngcrush** sit out when a colour profile is being kept. They used to "win" just by dropping it.
+  - **WebP** keeps Exif/XMP only when every category is kept, because cwebp can't filter them. AVIF and JPEG XL are unchanged.
+  - **CLI:** `--metadata profile,copyright,camera,location|all|none`.
+  - **Still to do in M3:** a CMYK warning (#96 family), and optionally baking rotation into JPEG pixels.
+
 ## Decisions (2026-12-14)
 
 1. **Name: Optimel.**

@@ -49,6 +49,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (BOOL)setFileOptimized:(nullable TempFile *)f toolName:(NSString *)s;
 
+/// The metadata pass's result. Replaces the current best file even if it is
+/// bigger (it may have put back metadata the tools stripped).
+- (void)setFileWithMetadata:(TempFile *)f changes:(NSUInteger)changes;
+/// IOMetadataChanges from the last run's metadata pass.
+@property (assign) NSUInteger metadataChanges;
+
 - (nullable instancetype)initWithFilePath:(NSURL *)aPath resultsDatabase:(nullable ResultsDb *)aDb;
 - (void)updateStatusOfWorker:(nullable Worker *)currentWorker running:(BOOL)started;
 

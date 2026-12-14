@@ -11,19 +11,19 @@
 
 @implementation OxiPngWorker
 
-- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
+- (instancetype)initWithLevel:(NSInteger)level keepColorProfile:(BOOL)aKeepProfile optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
     if (self = [super initWithFile:aJob]) {
         // Fast (0-1) uses OxiPNG's quicker -o1; Normal and up map directly.
         optlevel = MAX(1, MIN(level, 6));
-        strip = aStrip;
+        keepProfile = aKeepProfile;
         alpha = anAlpha;
         zopfli = NO;
     }
     return self;
 }
 
-- (instancetype)initZopfliWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
-    if (self = [self initWithLevel:level stripMetadata:aStrip optimizeAlpha:anAlpha file:aJob]) {
+- (instancetype)initZopfliWithLevel:(NSInteger)level keepColorProfile:(BOOL)aKeepProfile optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
+    if (self = [self initWithLevel:level keepColorProfile:aKeepProfile optimizeAlpha:anAlpha file:aJob]) {
         zopfli = YES;
         // Effort scales with the "Optimization level" setting. Zopfli is
         // exhaustive, so large files get fewer iterations to keep batches sane.
@@ -37,7 +37,7 @@
 }
 
 - (NSInteger)settingsIdentifier {
-    return (((optlevel * 2 + strip) * 2 + alpha) * 2 + zopfli) * 256 + (zopfli ? zopfliIterations : 0);
+    return (((optlevel * 2 + keepProfile) * 2 + alpha) * 2 + zopfli) * 256 + (zopfli ? zopfliIterations : 0);
 }
 
 - (BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
@@ -62,9 +62,12 @@
         [args addObject:@"--alpha"];
     }
 
-    if (strip) {
-        // Keeps chunks that affect appearance (iCCP, sRGB, gAMA, cHRM, …)
+    // Metadata always comes off here; MetadataWorker puts back what the user
+    // chose to keep. Chunks that affect display stay, including APNG frames.
+    if (keepProfile) {
         [args addObjectsFromArray:@[ @"--strip", @"safe" ]];
+    } else {
+        [args addObjectsFromArray:@[ @"--keep", @"sRGB,cICP,pHYs,acTL,fcTL,fdAT" ]];
     }
 
     [args addObjectsFromArray:@[ @"--out", temp.path, @"--", file.path ]];

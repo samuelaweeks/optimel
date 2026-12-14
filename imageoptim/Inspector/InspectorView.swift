@@ -70,7 +70,8 @@ final class SettingsChangeTracker: ObservableObject {
 
     static let watchedKeys = [
         "LossyEnabled", "JpegOptimMaxQuality", "PngMinQuality", "GifQuality", "AvifQuality", "JxlQuality",
-        "AdvPngLevel", "OutputMode", "OutputFolderLocation", "OutputSubfolderName", "OutputCustomFolder", "OutputSuffix",
+        "AdvPngLevel", "MetadataKeepColorProfile", "MetadataKeepCopyright", "MetadataKeepCamera", "MetadataKeepLocation",
+        "OutputMode", "OutputFolderLocation", "OutputSubfolderName", "OutputCustomFolder", "OutputSuffix",
     ]
 
     init() {
@@ -122,6 +123,12 @@ struct InspectorView: View {
     // Effort
     @AppStorage("AdvPngLevel") private var effort = 4
 
+    // Metadata
+    @AppStorage("MetadataKeepColorProfile") private var keepProfile = true
+    @AppStorage("MetadataKeepCopyright") private var keepCopyright = true
+    @AppStorage("MetadataKeepCamera") private var keepCamera = false
+    @AppStorage("MetadataKeepLocation") private var keepLocation = false
+
     @State private var suffixDraft = ""
 
     private var destination: Binding<SaveDestination> {
@@ -156,6 +163,7 @@ struct InspectorView: View {
                 outputSection
                 qualitySection
                 effortSection
+                metadataSection
             }
             .formStyle(.grouped)
 
@@ -336,6 +344,27 @@ struct InspectorView: View {
         }
     }
 
+    // MARK: Metadata
+
+    @ViewBuilder private var metadataSection: some View {
+        Section {
+            MetadataToggle(isOn: $keepProfile, title: String(localized: "Color profile"),
+                           detail: String(localized: "Keeps colors accurate, especially in wide-gamut (Display P3, Adobe RGB) and print work."))
+            MetadataToggle(isOn: $keepCopyright, title: String(localized: "Copyright & captions"),
+                           detail: String(localized: "Creator, copyright, contact, licensing, titles, captions, keywords and ratings."))
+            MetadataToggle(isOn: $keepCamera, title: String(localized: "Camera & capture details"),
+                           detail: String(localized: "Camera, lens, exposure settings and the date taken. Serial numbers are always removed."))
+            MetadataToggle(isOn: $keepLocation, title: String(localized: "Location"),
+                           detail: String(localized: "GPS coordinates and place names. Best removed before publishing."))
+        } header: {
+            Text(String(localized: "Keep metadata"))
+        } footer: {
+            Text(String(localized: "Applies to JPEG and PNG. Orientation, resolution (DPI) and HDR gain maps are always kept; thumbnails, edit history and app-private data are always removed."))
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
     // MARK: Re-optimize
 
     private var reoptimizeBar: some View {
@@ -354,6 +383,23 @@ struct InspectorView: View {
             .help(String(localized: "Runs every file in the list again with the current settings. With an output folder, this always starts from the originals."))
         }
         .padding(12)
+    }
+}
+
+private struct MetadataToggle: View {
+    @Binding var isOn: Bool
+    let title: String
+    let detail: String
+
+    var body: some View {
+        Toggle(isOn: $isOn) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(detail)
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 }
 

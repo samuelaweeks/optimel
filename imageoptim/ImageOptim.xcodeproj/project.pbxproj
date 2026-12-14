@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		2A56A738F19492AD2421785D /* MetadataFilterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 549B47350C71770636333E10 /* MetadataFilterTests.m */; };
+		CB10540E251B6734636C6111 /* MetadataWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 62978A9C025F408C8E00654D /* MetadataWorker.m */; };
+		EDEDC87BC392F6B10D60F690 /* MetadataFilter.m in Sources */ = {isa = PBXBuildFile; fileRef = BEF0BB18F6A6B3775143F4E6 /* MetadataFilter.m */; };
 		7A357B816C5402B3EB80FFBD /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0727A126A8E439336F59078E /* InspectorView.swift */; };
 		754B5FCB43011AFA229081F9 /* OutputLocationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */; };
 		0D6E2E13431EBE6CAF30300D /* OutputLocation.m in Sources */ = {isa = PBXBuildFile; fileRef = 5545D6FFF040D2105B0AA30E /* OutputLocation.m */; };
@@ -456,6 +459,11 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		549B47350C71770636333E10 /* MetadataFilterTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MetadataFilterTests.m; sourceTree = "<group>"; };
+		C03ED6EB950A5AB6231E4D53 /* MetadataWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MetadataWorker.h; sourceTree = "<group>"; };
+		62978A9C025F408C8E00654D /* MetadataWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MetadataWorker.m; sourceTree = "<group>"; };
+		BD941930F6B24A6BDC35B5C1 /* MetadataFilter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MetadataFilter.h; path = Backend/MetadataFilter.h; sourceTree = "<group>"; };
+		BEF0BB18F6A6B3775143F4E6 /* MetadataFilter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = MetadataFilter.m; path = Backend/MetadataFilter.m; sourceTree = "<group>"; };
 		3D39ABC57B029E3036AE9B2B /* CommandLine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommandLine.h; sourceTree = "<group>"; };
 		D01F4666386F18B76E4A3956 /* Optimel-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Optimel-Bridging-Header.h; sourceTree = "<group>"; };
 		0727A126A8E439336F59078E /* InspectorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = InspectorView.swift; path = Inspector/InspectorView.swift; sourceTree = "<group>"; };
@@ -777,6 +785,8 @@
 		080E96DDFE201D6D7F000001 /* Backend */ = {
 			isa = PBXGroup;
 			children = (
+				BD941930F6B24A6BDC35B5C1 /* MetadataFilter.h */,
+				BEF0BB18F6A6B3775143F4E6 /* MetadataFilter.m */,
 				5545D6FFF040D2105B0AA30E /* OutputLocation.m */,
 				4070D423E2FDEA166EAF0968 /* OutputLocation.h */,
 				5ABE15441AE5072300861C6B /* Supporting Files */,
@@ -1032,6 +1042,7 @@
 		5ABE15521AE5072300861C6B /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				549B47350C71770636333E10 /* MetadataFilterTests.m */,
 				EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */,
 				5ABE15531AE5072300861C6B /* Supporting Files */,
 				5ABE15551AE5072300861C6B /* BackendTests.m */,
@@ -1074,6 +1085,8 @@
 		5AE54DE50CAEF51300903DF4 /* Workers */ = {
 			isa = PBXGroup;
 			children = (
+				C03ED6EB950A5AB6231E4D53 /* MetadataWorker.h */,
+				62978A9C025F408C8E00654D /* MetadataWorker.m */,
 				5AE54E1F0CAF16D800903DF4 /* AdvCompWorker.h */,
 				5AE54E200CAF16D800903DF4 /* AdvCompWorker.m */,
 				5A44F5850CB2ECFE00BD2884 /* CommandWorker.h */,
@@ -1650,6 +1663,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CB10540E251B6734636C6111 /* MetadataWorker.m in Sources */,
+				EDEDC87BC392F6B10D60F690 /* MetadataFilter.m in Sources */,
 				0D6E2E13431EBE6CAF30300D /* OutputLocation.m in Sources */,
 				5ABE15781AE5073E00861C6B /* AdvCompWorker.m in Sources */,
 				5ABE15791AE5073E00861C6B /* CommandWorker.m in Sources */,
@@ -1681,6 +1696,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A56A738F19492AD2421785D /* MetadataFilterTests.m in Sources */,
 				754B5FCB43011AFA229081F9 /* OutputLocationTests.m in Sources */,
 				5A34D0031AEF6DA300A154E4 /* BackendTests.m in Sources */,
 				FD00000000000000000002 /* FormatDetectionTests.m in Sources */,

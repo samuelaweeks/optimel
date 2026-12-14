@@ -12,13 +12,11 @@
 @implementation JpegoptimWorker
 
 - (NSInteger)settingsIdentifier {
-    return maxquality * 2 + strip;
+    return maxquality * 2 + 1;
 }
 
 - (instancetype)initWithDefaults:(NSUserDefaults *)defaults file:(Job *)aFile {
     if (self = [super initWithFile:aFile]) {
-        // Sharing setting with jpegtran
-        strip = [defaults boolForKey:@"JpegTranStripAll"];
         maxquality = [defaults boolForKey:@"LossyEnabled"] ? [defaults integerForKey:@"JpegOptimMaxQuality"] : 100;
     }
     return self;
@@ -39,7 +37,7 @@
     BOOL lossy = maxquality > 10 && maxquality < 100;
 
     NSMutableArray *args = [NSMutableArray arrayWithObjects:
-                            strip ? @"--strip-all" : @"--strip-none",
+                            @"--strip-all", // MetadataWorker restores what's kept
                             lossy ? @"--all-progressive" : @"--all-normal", // lossless progressive is redundant with jpegtran, but lossy baseline would prevent parallelisation
                             @"-v", // needed for parsing output size
                             @"--", temp.path, nil];

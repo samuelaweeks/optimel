@@ -36,6 +36,11 @@ static void printUsage(void) {
           "Speed:\n"
           "  --effort LEVEL       fast, normal, extra (default) or insane\n"
           "\n"
+          "Metadata (JPEG and PNG):\n"
+          "  --metadata LIST      what to keep: any of profile, copyright, camera, location,\n"
+          "                       or all / none. Default: profile,copyright\n"
+          "                       Orientation, resolution and HDR gain maps are always kept.\n"
+          "\n"
           "Other:\n"
           "  --show-window        show the app window while working\n"
           "  --help               show this help\n"
@@ -85,6 +90,25 @@ static BOOL parseCommandLine(int argc, char *argv[]) {
                 NSNumber *level = levels[[@(NEXT()) lowercaseString]];
                 if (!level) { fputs("Optimel: --effort is fast, normal, extra or insane\n", stderr); exit(2); }
                 overrides[@"AdvPngLevel"] = level;
+            }
+            else if (!strcmp(a, "--metadata")) {
+                NSString *list = [@(NEXT()) lowercaseString];
+                NSDictionary<NSString *, NSString *> *keys = @{@"profile": @"MetadataKeepColorProfile", @"copyright": @"MetadataKeepCopyright",
+                                                               @"camera": @"MetadataKeepCamera", @"location": @"MetadataKeepLocation"};
+                for (NSString *key in keys.allValues) overrides[key] = @NO;
+                for (NSString *raw in [list componentsSeparatedByString:@","]) {
+                    NSString *item = [raw stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+                    if ([item isEqualToString:@"all"]) {
+                        for (NSString *key in keys.allValues) overrides[key] = @YES;
+                    } else if ([item isEqualToString:@"none"] || !item.length) {
+                        continue;
+                    } else if (keys[item]) {
+                        overrides[keys[item]] = @YES;
+                    } else {
+                        fprintf(stderr, "Optimel: --metadata takes profile, copyright, camera, location, all or none (not \"%s\")\n", item.UTF8String);
+                        exit(2);
+                    }
+                }
             }
             else if (!strcmp(a, "--output")) {
                 NSString *dir = [@(NEXT()) stringByExpandingTildeInPath];

@@ -11,7 +11,7 @@
 @implementation PngCrushWorker
 - (instancetype)initWithLevel:(NSInteger)level defaults:(NSUserDefaults *)defaults file:(Job *)aFile {
     if ((self = [super initWithFile:aFile])) {
-        strip = [defaults boolForKey:@"PngOutRemoveChunks"];
+        strip = YES; // MetadataWorker restores what's kept
         brute = level >= 6;
     }
     return self;

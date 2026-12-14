@@ -17,6 +17,8 @@
 #import "Workers/AVIFWorker.h"
 #import "Workers/JXLWorker.h"
 #import "Workers/WebpWorker.h"
+#import "Workers/MetadataWorker.h"
+#import "MetadataFilter.h"
 #import "OutputLocation.h"
 #import <ImageIO/ImageIO.h>
 #import <sys/xattr.h>
@@ -56,7 +58,7 @@
     BOOL preserveDates;
 }
 
-@synthesize batch, outputSettings, outputPath, discardsReplacedOriginal;
+@synthesize batch, outputSettings, outputPath, discardsReplacedOriginal, metadataChanges;
 @synthesize workersPreviousResults, filePath, displayName, statusText, statusOrder, statusImageName, bestToolName, isFailed, isDone;
 
 - (instancetype)initWithFilePath:(nonnull NSURL *)aPath resultsDatabase:(nullable ResultsDb *)aDb {
@@ -122,7 +124,9 @@
         return NO;
     }
 
-    return optimizedFile.byteSize < unoptimizedInput.byteSize;
+    // Removing location data is worth saving even in the rare case where
+    // re-inserted metadata makes the file no smaller.
+    return optimizedFile.byteSize < unoptimizedInput.byteSize || (self.metadataChanges & IOMetadataRemovedLocation);
 }
 
 - (NSNumber *)byteSizeOptimized {
@@ -209,6 +213,20 @@
         }
     }
     return changed;
+}
+
+- (void)setFileWithMetadata:(TempFile *)newFile changes:(NSUInteger)changes {
+    @synchronized(self) {
+        File *oldFile = self.wipInput;
+        BOOL toolsFoundNothing = oldFile == self.unoptimizedInput;
+        self.metadataChanges = changes;
+        [self setFileOptimized:newFile];
+        if (toolsFoundNothing && newFile.byteSize < oldFile.byteSize) {
+            // Only metadata came off; credit it so the status isn't blank.
+            ToolStats *stats = [[ToolStats alloc] initWithName:NSLocalizedString(@"Metadata removal", @"tool name") oldSize:oldFile.byteSize newSize:newFile.byteSize];
+            [self performSelectorOnMainThread:@selector(updateBestToolName:) withObject:stats waitUntilDone:NO];
+        }
+    }
 }
 
 -(BOOL)removeExtendedAttrAtURL:(NSURL *)path
@@ -616,7 +634,7 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
 - (void)setSettingsHash:(NSArray *)allWorkers {
     CC_MD5_CTX md5ctx = {};
     CC_MD5_Init(&md5ctx);
-    CC_MD5_Update(&md5ctx, "4", 1); // to update when programs change
+    CC_MD5_Update(&md5ctx, "5", 1); // to update when programs change
     for (Worker *w in allWorkers) {
         NSInteger tmp = [w settingsIdentifier];
         CC_MD5_Update(&md5ctx, &tmp, sizeof(tmp));
@@ -670,6 +688,8 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
     NSMutableArray *worker_list = [NSMutableArray new];
     NSInteger level = [defs integerForKey:@"AdvPngLevel"]; // AdvPNG setting is reused for all tools now
     BOOL lossyEnabled = [defs boolForKey:@"LossyEnabled"];
+    IOMetadataPolicy *metadataPolicy = [IOMetadataPolicy policyFromDefaults:defs];
+    self.metadataChanges = 0;
     if (lossyEnabled) {
         dispatch_async(dispatch_get_main_queue(), ^() {
             [defs setBool:YES forKey:@"LossyUsed"];
@@ -682,7 +702,10 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
             level++;
         }
 
-        if (lossyEnabled) {
+        // APNG: anything but OxiPNG would flatten it to its first frame.
+        BOOL animatedPNG = input->isAnimated;
+
+        if (lossyEnabled && !animatedPNG) {
             NSInteger pngQuality = [defs integerForKey:@"PngMinQuality"];
             if (!lossyConverted && pngQuality < 100 && pngQuality > 30) {
                 Worker *w = [[PngquantWorker alloc] initWithLevel:level minQuality:pngQuality file:self];
@@ -695,25 +718,35 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         BOOL oxipngEnabled = [defs boolForKey:@"OptiPngEnabled"];
         BOOL zopfliEnabled = [defs boolForKey:@"OxiPngZopfliEnabled"];
         BOOL advpngEnabled = [defs boolForKey:@"AdvPngEnabled"];
-        BOOL removePNGChunks = [defs boolForKey:@"PngOutRemoveChunks"];
+        BOOL keepProfile = metadataPolicy.keepColorProfile;
 
-        if (level < 2 && oxipngEnabled) {
+        if ((level < 2 && oxipngEnabled) || animatedPNG) {
+            pngcrushEnabled = NO;
+        }
+        // AdvPNG and Pngcrush drop the colour profile. They'd "win" by its
+        // size alone, and the metadata pass would then put it back on top of
+        // their (often worse) compression, so they sit out when it's kept.
+        BOOL profileToKeep = keepProfile && IOPNGHasChunk(fileData, "iCCP");
+        if (animatedPNG || profileToKeep) {
+            advpngEnabled = NO;
             pngcrushEnabled = NO;
         }
 
         if (pngcrushEnabled) [worker_list addObject:[[PngCrushWorker alloc] initWithLevel:level defaults:defs file:self]];
         if (oxipngEnabled) {
-            [worker_list addObject:[[OxiPngWorker alloc] initWithLevel:level stripMetadata:removePNGChunks optimizeAlpha:lossyEnabled file:self]];
+            [worker_list addObject:[[OxiPngWorker alloc] initWithLevel:level keepColorProfile:keepProfile optimizeAlpha:lossyEnabled file:self]];
             // Zopfli takes over PNGOUT's old role: the slow, strongest pass.
             // "Extra" runs it on PNGs up to 1 MB, where it pays off (typically
             // 2-4% smaller); on bigger images it takes minutes for ~0.01%.
             // "Insane" runs it on everything, under a hard time limit.
             BOOL zopfliWorthIt = level >= 6 || (level >= 4 && input.byteSize <= 1024 * 1024);
             if (zopfliEnabled && zopfliWorthIt) {
-                [worker_list addObject:[[OxiPngWorker alloc] initZopfliWithLevel:level stripMetadata:removePNGChunks optimizeAlpha:lossyEnabled file:self]];
+                [worker_list addObject:[[OxiPngWorker alloc] initZopfliWithLevel:level keepColorProfile:keepProfile optimizeAlpha:lossyEnabled file:self]];
             }
         }
-        if (advpngEnabled && removePNGChunks) {
+        // AdvPNG drops every ancillary chunk; the metadata pass puts back
+        // the colour profile and resolution.
+        if (advpngEnabled) {
             [worker_list addObject:[[AdvCompWorker alloc] initWithLevel:level file:self]];
         }
         break;
@@ -739,7 +772,7 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         case FILETYPE_WEBP_LOSSLESS:
             if ([defs boolForKey:@"WebPEnabled"]) {
                 [worker_list addObject:[[WebpWorker alloc] initWithLevel:level
-                                                          stripMetadata:[defs boolForKey:@"PngOutRemoveChunks"]
+                                                                 policy:metadataPolicy
                                                                    file:self]];
             }
             break;
@@ -793,8 +826,15 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         }
     }
 
+    // Runs last, on whichever result won.
+    MetadataWorker *metadataWorker = nil;
+    if ((input->fileType == FILETYPE_JPEG || input->fileType == FILETYPE_PNG) && (runFirst.count || runLater.count)) {
+        metadataWorker = [[MetadataWorker alloc] initWithPolicy:metadataPolicy file:self];
+    }
+
     // Create a hash that includes all optimization settings to invalidate file caches on settings changes
-    [self setSettingsHash:[runFirst arrayByAddingObjectsFromArray:runLater]];
+    NSArray *allWorkers = [runFirst arrayByAddingObjectsFromArray:runLater];
+    [self setSettingsHash:metadataWorker ? [allWorkers arrayByAddingObject:metadataWorker] : allWorkers];
 
     // Can't check only file size, because then hash won't be available on save! if ([db hasResultWithFileSize:byteSizeOnDisk]) {
 #pragma GCC diagnostic push
@@ -840,9 +880,21 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         previousWorker = w;
     }
 
+    if (metadataWorker) {
+        for (Worker *w in allWorkers) {
+            [metadataWorker addDependency:w];
+        }
+        if (previousWorker) {
+            previousWorker.nextOperation = metadataWorker;
+        }
+        [saveOp addDependency:metadataWorker];
+        [queue addOperation:metadataWorker];
+    }
+
     [self willChangeValueForKey:@"isBusy"];
     [workers addObjectsFromArray:runFirst];
     [workers addObjectsFromArray:runLater];
+    if (metadataWorker) [workers addObject:metadataWorker];
     [self didChangeValueForKey:@"isBusy"];
 
     if (![workers count]) {

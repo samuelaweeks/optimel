@@ -28,6 +28,17 @@
     while (self.tabs.numberOfTabViewItems > 1) {
         [self.tabs removeTabViewItem:[self.tabs tabViewItemAtIndex:1]];
     }
+    // Metadata is chosen per category in the sidebar now.
+    // Found by binding, since the box title is localised.
+    for (NSView *view in [self.tabs tabViewItemAtIndex:0].view.subviews) {
+        if (![view isKindOfClass:[NSBox class]]) continue;
+        for (NSView *control in [(NSBox *)view contentView].subviews) {
+            NSString *keyPath = [control infoForBinding:NSValueBinding][NSObservedKeyPathKey];
+            if ([keyPath isEqualToString:@"values.JpegTranStripAll"]) {
+                view.hidden = YES;
+            }
+        }
+    }
 }
 
 - (IBAction)showLossySettings:(id)sender {

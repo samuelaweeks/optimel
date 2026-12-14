@@ -46,6 +46,7 @@ It runs in the background, with no window or Dock icon. It prints one line per f
 | `--lossy` / `--lossless` | turn lossy compression on or off |
 | `--quality N` | lossy quality for every format (40–100); per format: `--jpeg-quality`, `--png-quality`, `--gif-quality`, `--avif-quality`, `--jxl-quality` |
 | `--effort LEVEL` | `fast`, `normal`, `extra` (default) or `insane` |
+| `--metadata LIST` | metadata to keep in JPEG and PNG: any of `profile`, `copyright`, `camera`, `location`, or `all` / `none` (default `profile,copyright`). Orientation, DPI and HDR gain maps are always kept |
 | `--show-window` | show the app while working |
 
 This also works from automation tools such as Hazel ("Run shell script"), without the app window appearing.
