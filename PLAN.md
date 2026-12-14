@@ -210,12 +210,13 @@ Grouped by what each one solves. **Bold** items are the highest value for the ef
 
 ### Export, not only compression
 8. **Resize on export**: by long edge, by width, by percentage, or as **@1x/@2x/@3x** sets made from one master image. Use high-quality resampling with optional sharpening after resizing (#202, #232).
-9. **Convert to another format on export**: JPEG, PNG, WebP, AVIF or JXL, plus a *"smallest that still looks right"* option. Also accept **HEIC, TIFF, PSD (flattened) and RAW previews** as input, read via ImageIO (#219, #240, #215, #216, #350).
+9. **Convert to another format on export**: JPEG, PNG, WebP, AVIF or JXL, plus a *"smallest that still looks right"* option. Also accept **HEIC, HEIF, TIFF, BMP and RAW previews** as input, read via ImageIO (#219, #240, #215, #216, #350). Image files only: no PSD or other document formats (decided 2026-12-14).
 10. **Target file size**: "Make every file under 500 KB". Optimel searches for the highest quality that fits, which is useful for portfolio sites, competition entries, email and marketplaces (#441).
 11. **Presets**: named bundles of output mode, format, quality, resize, metadata and suffix. Examples: *Client proof*, *Web hero*, *Instagram*, *Archive (lossless)*. Choose one from the sidebar, and **share them as files** with a studio team.
 
 ### Fitting into existing workflows
 12. **Watch folders** (#162): point Lightroom, Capture One, Figma or Photoshop exports at a folder, and Optimel optimises whatever lands there into the output folder.
+    - **Multiple watch folders**, managed as a list. Each folder can have its own output location and settings (preset).
 13. **Shortcuts and App Intents** (#364, #351), a **Finder Quick Action** (#328) and a **Share menu extension** (#336), so optimising can be part of automations.
 14. **Drag results out** of the file list straight into Figma, WordPress, Slack or email. The output file is what gets dragged.
 15. **Batch report**: export a CSV or copy a summary (files, before/after sizes, total saved) to send to a client or developer (#206).
@@ -294,6 +295,12 @@ Grouped by what each one solves. **Bold** items are the highest value for the ef
 3. **PNGOUT** is replaced by OxiPNG's Zopfli mode (see above).
 4. **Default output:** an `Optimized/` folder inside the source folder, created if it doesn't exist. Custom folder and Ask each time are options too.
 
+5. **Optimel is a standalone app for creatives** (2026-12-14).
+   - No web-service or API features. People who need an API can use ImageOptim's.
+   - So the **"ImageOptim API" menu item is removed**.
+   - The **"Donate" menu item is changed** to point at Optimel's own page. The target is to be decided with the website; credit upstream ImageOptim there.
+6. **Input formats:** image files only (JPEG, PNG, GIF, SVG, WebP, AVIF, JPEG XL, plus HEIC/HEIF, TIFF, BMP and RAW previews for conversion). No PSD or other document formats.
+
 ## Still open
 
 - **Distribution signing.** Only an *Apple Development* certificate is installed, which is fine for local builds. Notarised downloads for other people need a paid Apple Developer Program membership and a **Developer ID Application** certificate.
@@ -301,5 +308,4 @@ Grouped by what each one solves. **Bold** items are the highest value for the ef
   - Upstream's update keys have been removed, and automatic update checks are off.
   - Before the first release: generate our own EdDSA key with Sparkle's `generate_keys`, and add `SUPublicEDKey`.
   - Longer term: replace the vendored Sparkle 1.x fork with Sparkle 2 (Swift Package Manager). That also removes the `scripts/build.sh` workarounds for the old project's signing team and macOS 10.15 target.
-- **Menu links still pointing at upstream:** "Donate" and "ImageOptim API". Keep, credit or remove?
 - **GPL source availability.** Once builds are given to anyone, the source must be available to them: make the repo public at release, or publish source archives.
