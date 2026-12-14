@@ -70,10 +70,8 @@
 		5ABE157D1AE5073E00861C6B /* JpegtranWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A6E04420EA40B6A00380DE7 /* JpegtranWorker.m */; };
 		5ABE157E1AE5073E00861C6B /* OxiPngWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A5C29420CB04A0F00FAF446 /* OxiPngWorker.m */; };
 		5ABE157F1AE5073E00861C6B /* PngCrushWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A44F4B30CB1868100BD2884 /* PngCrushWorker.m */; };
-		5ABE15801AE5073E00861C6B /* PngoutWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AE54DEE0CAEF56100903DF4 /* PngoutWorker.m */; };
 		5ABE15811AE5073E00861C6B /* Save.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AB81F941AE1BE1300719AB7 /* Save.m */; };
 		5ABE15821AE5073E00861C6B /* Worker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AACA13E0CAF241B004D45CA /* Worker.m */; };
-		5ABE15841AE5074900861C6B /* pngout in CopyFiles */ = {isa = PBXBuildFile; fileRef = 5AF71642174AF7C30018D3FE /* pngout */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		5ABE161B1AE508E600861C6B /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A08FDAF1933D635001DA24B /* libsqlite3.dylib */; };
 		5ABE161C1AE508F400861C6B /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AEF1B1D10F2BCA900E3E4F0 /* AppKit.framework */; };
 		5ABE161D1AE508FA00861C6B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AEF1B2110F2BCB200E3E4F0 /* Foundation.framework */; };
@@ -423,7 +421,6 @@
 				5ABE16291AE5099500861C6B /* liblibpng.dylib in CopyFiles */,
 				5FFC96C1275842310035D0A2 /* oxipng in CopyFiles */,
 				5ABE161F1AE5094600861C6B /* pngcrush in CopyFiles */,
-				5ABE15841AE5074900861C6B /* pngout in CopyFiles */,
 				5F91633A2ADB7A7B00230D34 /* pngquant in CopyFiles */,
 				WEBPXCOPYFILE00000000000 /* cwebp in CopyFiles */,
 				5A7FB7261E2C3E1600481B4A /* svgo.js in CopyFiles */,
@@ -697,8 +694,6 @@
 		5AE1C4980CA6CDDC000CF636 /* FilesController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FilesController.h; sourceTree = "<group>"; };
 		5AE1C4990CA6CDDC000CF636 /* FilesController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FilesController.m; sourceTree = "<group>"; };
 		5AE54D800CAEE8AC00903DF4 /* defaults.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = defaults.plist; sourceTree = "<group>"; };
-		5AE54DED0CAEF56100903DF4 /* PngoutWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PngoutWorker.h; sourceTree = "<group>"; };
-		5AE54DEE0CAEF56100903DF4 /* PngoutWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PngoutWorker.m; sourceTree = "<group>"; };
 		5AE54E1F0CAF16D800903DF4 /* AdvCompWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AdvCompWorker.h; sourceTree = "<group>"; };
 		5AE54E200CAF16D800903DF4 /* AdvCompWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AdvCompWorker.m; sourceTree = "<group>"; };
 		5AE74B57146DEC8700287FA6 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -708,13 +703,12 @@
 		5AE9755E17AD5BE20037C2E2 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = ru; path = ru.lproj/Credits.html; sourceTree = "<group>"; };
 		5AEF1B1D10F2BCA900E3E4F0 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		5AEF1B2110F2BCB200E3E4F0 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
-		5AF71642174AF7C30018D3FE /* pngout */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = pngout; path = ../pngout; sourceTree = "<group>"; };
 		5AF8536A1B49F21C00CF76F5 /* FadeView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FadeView.h; sourceTree = "<group>"; };
 		5AF8536B1B49F21C00CF76F5 /* FadeView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FadeView.m; sourceTree = "<group>"; };
 		5FD569DB21A059A000BC9F82 /* JobProxy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobProxy.h; sourceTree = "<group>"; };
 		5FD569DC21A059A000BC9F82 /* JobProxy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobProxy.m; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist.xml; fileEncoding = 4; path = Info.plist; sourceTree = "<group>"; };
-		8D1107320486CEB800E47090 /* ImageOptim.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImageOptim.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D1107320486CEB800E47090 /* Optimel.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Optimel.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F8C4ABCD1755C91B004FC041 /* ko */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ko; path = ko.lproj/Help; sourceTree = "<group>"; };
 		F8C4ABCF1755C91B004FC041 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		F8C4ABD01755C91B004FC041 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/ImageOptim.strings; sourceTree = "<group>"; };
@@ -804,7 +798,7 @@
 			isa = PBXGroup;
 			children = (
 				5ABE154C1AE5072300861C6B /* BackendTests.xctest */,
-				8D1107320486CEB800E47090 /* ImageOptim.app */,
+				8D1107320486CEB800E47090 /* Optimel.app */,
 				5A44976911303B01006EAA56 /* ImageOptim.tar.bz2 */,
 				5ABE15421AE5072300861C6B /* ImageOptimGPL.framework */,
 				5AC64EFE1AF3FDEE0032AA7F /* ImageOptimize.appex */,
@@ -1014,7 +1008,6 @@
 		5ABE15441AE5072300861C6B /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
-				5AF71642174AF7C30018D3FE /* pngout */,
 				5ABE15451AE5072300861C6B /* Info.plist */,
 				5A7FB7251E2C3E1600481B4A /* svgo.js */,
 			);
@@ -1080,8 +1073,6 @@
 				5A5C29420CB04A0F00FAF446 /* OxiPngWorker.m */,
 				5A44F4B20CB1868100BD2884 /* PngCrushWorker.h */,
 				5A44F4B30CB1868100BD2884 /* PngCrushWorker.m */,
-				5AE54DED0CAEF56100903DF4 /* PngoutWorker.h */,
-				5AE54DEE0CAEF56100903DF4 /* PngoutWorker.m */,
 				5AA9F4361899D063006C64C8 /* PngquantWorker.h */,
 				5AA9F4371899D063006C64C8 /* PngquantWorker.m */,
 				5AB81F931AE1BE1300719AB7 /* Save.h */,
@@ -1149,6 +1140,7 @@
 			buildPhases = (
 			);
 			buildToolPath = /usr/bin/make;
+			buildWorkingDirectory = ../svgo;
 			dependencies = (
 			);
 			name = SVGO;
@@ -1248,7 +1240,7 @@
 			name = ImageOptim;
 			productInstallPath = "$(HOME)/Applications";
 			productName = ImageOptim;
-			productReference = 8D1107320486CEB800E47090 /* ImageOptim.app */;
+			productReference = 8D1107320486CEB800E47090 /* Optimel.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -1655,7 +1647,6 @@
 				5ABE16D21AE5AD9F00861C6B /* log.c in Sources */,
 				5ABE157E1AE5073E00861C6B /* OxiPngWorker.m in Sources */,
 				5ABE157F1AE5073E00861C6B /* PngCrushWorker.m in Sources */,
-				5ABE15801AE5073E00861C6B /* PngoutWorker.m in Sources */,
 				5AE04E2E1B5301E100669E85 /* PngquantWorker.m in Sources */,
 				5ABE15771AE5073100861C6B /* ResultsDb.m in Sources */,
 				5ABE15811AE5073E00861C6B /* Save.m in Sources */,
@@ -2045,7 +2036,7 @@
 					"@loader_path/Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim.Backend;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel.Backend;
 				PRODUCT_NAME = ImageOptimGPL;
 				SKIP_INSTALL = YES;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -2088,7 +2079,7 @@
 					"@loader_path/Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim.Backend;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel.Backend;
 				PRODUCT_NAME = ImageOptimGPL;
 				SKIP_INSTALL = YES;
 				VERSION_INFO_PREFIX = "";
@@ -2140,10 +2131,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageOptim.app/Contents/MacOS/ImageOptim";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Optimel.app/Contents/MacOS/Optimel";
 			};
 			name = Debug;
 		};
@@ -2188,10 +2179,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageOptim.app/Contents/MacOS/ImageOptim";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Optimel.app/Contents/MacOS/Optimel";
 			};
 			name = Release;
 		};
@@ -2236,7 +2227,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				SKIP_INSTALL = YES;
@@ -2280,7 +2271,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				SKIP_INSTALL = YES;
@@ -2293,7 +2284,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_ENTITLEMENTS = ImageOptim.entitlements;
-				DEVELOPMENT_TEAM = 59KZTZA4XR;
+				DEVELOPMENT_TEAM = 82RHDZC5H3;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2307,8 +2298,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim;
-				PRODUCT_NAME = ImageOptim;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel;
+				PRODUCT_NAME = Optimel;
 			};
 			name = Debug;
 		};
@@ -2318,7 +2309,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_ENTITLEMENTS = ImageOptim.entitlements;
-				DEVELOPMENT_TEAM = 59KZTZA4XR;
+				DEVELOPMENT_TEAM = 82RHDZC5H3;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
@@ -2332,8 +2323,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim;
-				PRODUCT_NAME = ImageOptim;
+				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel;
+				PRODUCT_NAME = Optimel;
 			};
 			name = Release;
 		};

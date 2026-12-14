@@ -30,7 +30,7 @@ for TOOL in cmake ninja; do
 done
 
 # Use Xcode's deployment target if available, otherwise default
-MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-10.13}"
+MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-14.0}"
 export MACOSX_DEPLOYMENT_TARGET
 
 ARCHS=(arm64 x86_64)

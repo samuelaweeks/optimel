@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "服務";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "隱藏 ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "隱藏 Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "離開 ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "離開 Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "隱藏其他";
@@ -40,8 +40,8 @@
 /* Table Column Title (MUST BE SHORT) "Savings" */
 "243.headerCell.title" = "節約率";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "關於 ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "關於 Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "偏好設定…";
@@ -91,11 +91,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "輔助說明";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim 輔助說明";
+/* Menu Item "Optimel Help" */
+"506.title" = "Optimel 輔助說明";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "關於 ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "關於 Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "再度最佳化處理";
@@ -133,8 +133,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "最佳化已完成";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "ImageOptim 網站";
+/* Menu Item "Optimel Website" */
+"733.title" = "Optimel 網站";
 
 /* Menu Item "View Source" */
 "735.title" = "檢視原始碼";

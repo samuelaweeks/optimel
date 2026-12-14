@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "خدمات";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "تصغير ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "تصغير Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "إغلاق ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "إغلاق Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "إخفاء الأخرى";
@@ -52,8 +52,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "الحالة";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "حول ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "حول Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "خصائص...";
@@ -115,11 +115,11 @@
 /* Menu Item "Help" */
 "504.title" = "مساعدة";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "مساعدة ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "مساعدة Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "حول ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "حول Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "تحسين مرة أخرى";
@@ -160,8 +160,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "حسن المٌحسن";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "موقع ImageOptim";
+/* Menu Item "Optimel Website" */
+"733.title" = "موقع Optimel";
 
 /* Menu Item "View Source" */
 "735.title" = "عرض المصدر";

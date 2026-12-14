@@ -20,7 +20,7 @@
 "File is neither PNG, GIF nor JPEG" = "Το αρχείο δεν είναι ούτε PNG, GIF, ούτε JPEG ";
 
 /* status bar */
-"ImageOptim will quit when optimizations are complete" = "Το ImageOptim θα κλείσει όταν τελειώσει η βελτιστοποίηση.";
+"Optimel will quit when optimizations are complete" = "Το Optimel θα κλείσει όταν τελειώσει η βελτιστοποίηση.";
 
 /* tooltip */
 "Inspecting file" = "Επιθεώρηση αρχείου";

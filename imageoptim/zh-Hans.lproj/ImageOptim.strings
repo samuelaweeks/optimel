@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "服务";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "隐藏 ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "隐藏 Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "退出 ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "退出 Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "隐藏其他";
@@ -52,8 +52,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "状态";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "关于 ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "关于 Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "首选项...";
@@ -115,11 +115,11 @@
 /* Menu Item "Help" */
 "504.title" = "帮助";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim 帮助";
+/* Menu Item "Optimel Help" */
+"506.title" = "Optimel 帮助";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "关于 ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "关于 Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "再次优化";
@@ -160,8 +160,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "优化已优化的";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "ImageOptim 网站";
+/* Menu Item "Optimel Website" */
+"733.title" = "Optimel 网站";
 
 /* Menu Item "View Source" */
 "735.title" = "查看源码";

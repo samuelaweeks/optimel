@@ -8,7 +8,6 @@
 #import "Workers/Save.h"
 #import "Workers/AdvCompWorker.h"
 #import "Workers/PngquantWorker.h"
-#import "Workers/PngoutWorker.h"
 #import "Workers/OxiPngWorker.h"
 #import "Workers/PngCrushWorker.h"
 #import "Workers/JpegoptimWorker.h"
@@ -517,7 +516,7 @@
 - (void)setSettingsHash:(NSArray *)allWorkers {
     CC_MD5_CTX md5ctx = {};
     CC_MD5_Init(&md5ctx);
-    CC_MD5_Update(&md5ctx, "3", 1); // to update when programs change
+    CC_MD5_Update(&md5ctx, "4", 1); // to update when programs change
     for (Worker *w in allWorkers) {
         NSInteger tmp = [w settingsIdentifier];
         CC_MD5_Update(&md5ctx, &tmp, sizeof(tmp));
@@ -588,7 +587,7 @@
 
         BOOL pngcrushEnabled = [defs boolForKey:@"PngCrush2Enabled"];
         BOOL oxipngEnabled = [defs boolForKey:@"OptiPngEnabled"];
-        BOOL pngoutEnabled = [defs boolForKey:@"PngOutEnabled"];
+        BOOL zopfliEnabled = [defs boolForKey:@"OxiPngZopfliEnabled"];
         BOOL advpngEnabled = [defs boolForKey:@"AdvPngEnabled"];
         BOOL removePNGChunks = [defs boolForKey:@"PngOutRemoveChunks"];
 
@@ -597,8 +596,14 @@
         }
 
         if (pngcrushEnabled) [worker_list addObject:[[PngCrushWorker alloc] initWithLevel:level defaults:defs file:self]];
-        if (oxipngEnabled) [worker_list addObject:[[OxiPngWorker alloc] initWithLevel:level stripMetadata:removePNGChunks file:self]];
-        if (pngoutEnabled) [worker_list addObject:[[PngoutWorker alloc] initWithLevel:level defaults:defs file:self]];
+        if (oxipngEnabled) {
+            [worker_list addObject:[[OxiPngWorker alloc] initWithLevel:level stripMetadata:removePNGChunks optimizeAlpha:lossyEnabled file:self]];
+            // Zopfli takes over PNGOUT's old role: the slow, strongest pass, only
+            // at "Extra" effort and above.
+            if (zopfliEnabled && level >= 4) {
+                [worker_list addObject:[[OxiPngWorker alloc] initZopfliWithLevel:level stripMetadata:removePNGChunks optimizeAlpha:lossyEnabled file:self]];
+            }
+        }
         if (advpngEnabled && removePNGChunks) {
             [worker_list addObject:[[AdvCompWorker alloc] initWithLevel:level file:self]];
         }

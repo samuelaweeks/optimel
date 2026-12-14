@@ -19,11 +19,11 @@
 /* Menu Item "Services" */
 "131.title" = "Dienste";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "ImageOptim ausblenden";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Optimel ausblenden";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "ImageOptim beenden";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Optimel beenden";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Andere ausblenden";
@@ -52,8 +52,8 @@
 /* Table Column Title (MUST BE SHORT) "Savings" */
 "243.headerCell.title" = "Ersparnis";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Über ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Über Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Einstellungen …";
@@ -115,11 +115,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "Hilfe";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim-Hilfe";
+/* Menu Item "Optimel Help" */
+"506.title" = "Optimel-Hilfe";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Über ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Über Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimierung wiederholen";
@@ -160,8 +160,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Optimierte optimieren";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "ImageOptim-Website";
+/* Menu Item "Optimel Website" */
+"733.title" = "Optimel-Website";
 
 /* Menu Item "View Source" */
 "735.title" = "Quelltext ansehen";

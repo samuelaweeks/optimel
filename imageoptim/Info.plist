@@ -214,7 +214,7 @@
 	<key>NSAppleScriptEnabled</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>Free, Open Source (GNU GPL)</string>
+	<string>Free, Open Source (GNU GPL). Based on ImageOptim by Kornel Lesiński.</string>
 	<key>NSMainNibFile</key>
 	<string>ImageOptim</string>
 	<key>NSPrincipalClass</key>
@@ -257,11 +257,9 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://imageoptim.com/appcast.xml</string>
-	<key>SUPublicDSAKeyFile</key>
-	<string>dsa_pub.pem</string>
-	<key>SUPublicEDKey</key>
-	<string>ZNVqPxFrHqiC9pV00O29sA9VjyX17bhob1nF8zJafxM=</string>
+	<string>https://optimel.netlify.app/appcast.xml</string>
+	<key>SUEnableAutomaticChecks</key>
+	<false/>
 	<key>SUShowReleaseNotes</key>
 	<true/>
 	<key>UTImportedTypeDeclarations</key>

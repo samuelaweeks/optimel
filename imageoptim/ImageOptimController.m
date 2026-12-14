@@ -34,7 +34,7 @@ static const char *kIMPreviewPanelContext = "preview";
 
     // Use lighter defaults on slower machines
     if (maxTasks <= 4) {
-        defs[@"PngOutEnabled"] = @(NO);
+        defs[@"OxiPngZopfliEnabled"] = @(NO);
         if (maxTasks <= 2) {
             defs[@"PngCrush2Enabled"] = @(NO);
         }
@@ -362,11 +362,11 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
 }
 
 - (IBAction)openHomepage:(id)sender {
-    [self openURL:@"https://imageoptim.com"];
+    [self openURL:@"https://optimel.netlify.app"];
 }
 
 - (IBAction)viewSource:(id)sender {
-    [self openURL:@"https://imageoptim.com/source"];
+    [self openURL:@"https://github.com/samuelaweeks/optimel"];
 }
 
 - (IBAction)openDonationPage:(id)sender {

@@ -24,7 +24,7 @@ OUTPUT_DIR="$BUILD_ROOT"
 LIBJPEG_SRC="$SCRIPT_DIR/../libjpeg/src/third_party/libjpeg-turbo"
 
 # Use Xcode's deployment target if available, otherwise default
-MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-10.13}"
+MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-14.0}"
 export MACOSX_DEPLOYMENT_TARGET
 
 ARCHS=(arm64 x86_64)

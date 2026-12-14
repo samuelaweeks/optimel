@@ -469,7 +469,7 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
     int types = 0;
     NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
 
-    if ([defs boolForKey:@"PngCrush2Enabled"] || [defs boolForKey:@"PngOutEnabled"] ||
+    if ([defs boolForKey:@"PngCrush2Enabled"] ||
         [defs boolForKey:@"OptiPngEnabled"] || [defs boolForKey:@"AdvPngEnabled"]) {
         types |= PNG_ENABLED;
     }

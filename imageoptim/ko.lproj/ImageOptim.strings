@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "서비스";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "ImageOptim 숨기기";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Optimel 숨기기";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "ImageOptim 종료";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Optimel 종료";
 
 /* Menu Item "Hide Others" */
 "145.title" = "기타 숨기기";
@@ -40,8 +40,8 @@
 /* Table Column Title (MUST BE SHORT) "Savings" */
 "243.headerCell.title" = "압축률";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "ImageOptim에 대한 정보";
+/* Menu Item "About Optimel" */
+"361.title" = "Optimel에 대한 정보";
 
 /* Menu Item "Preferences…" */
 "363.title" = "환경 설정...";
@@ -91,11 +91,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "도움말";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim 도움말";
+/* Menu Item "Optimel Help" */
+"506.title" = "Optimel 도움말";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "ImageOptim에 대한 정보";
+/* Window Title "About Optimel" */
+"526.title" = "Optimel에 대한 정보";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "다시 최적화하기";
@@ -127,8 +127,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "최적화 완료";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "ImageOptim 웹사이트";
+/* Menu Item "Optimel Website" */
+"733.title" = "Optimel 웹사이트";
 
 /* Class = "NSMenu"; title = "컬럼 보기"; ObjectID = "739"; */
 "739.title" = "컬럼 보기";

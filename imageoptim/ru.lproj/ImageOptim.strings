@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "Службы";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Скрыть ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Скрыть Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Завершить ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Завершить Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Скрыть другие";
@@ -52,8 +52,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Статус";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "О программе ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "О программе Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Настройки…";
@@ -115,11 +115,11 @@
 /* Menu Item "Help" */
 "504.title" = "Справка";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Справка ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Справка Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "О программе ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "О программе Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Оптимизировать еще раз";
@@ -163,8 +163,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Оптимизировать оптимизированные";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "Веб-страница ImageOptim";
+/* Menu Item "Optimel Website" */
+"733.title" = "Веб-страница Optimel";
 
 /* Menu Item "View Source" */
 "735.title" = "Показать исходный код";

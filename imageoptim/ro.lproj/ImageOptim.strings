@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "Servicii";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Ascunde ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Ascunde Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Închidere ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Închidere Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Ascunde celelalte";
@@ -49,8 +49,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Stare";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Despre ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Despre Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Preferinţe...";
@@ -112,11 +112,11 @@
 /* Menu Item "Help" */
 "504.title" = "Ajutor";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Ajutor ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Ajutor Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Despre ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Despre Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizează din nou";
@@ -160,8 +160,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Optimizare optimizate";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "Site web ImageOptim";
+/* Menu Item "Optimel Website" */
+"733.title" = "Site web Optimel";
 
 /* Menu Item "View Source" */
 "735.title" = "Vizualizare sursă";

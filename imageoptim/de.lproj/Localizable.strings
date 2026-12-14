@@ -20,7 +20,7 @@
 "File is neither PNG, GIF nor JPEG" = "Dateityp ist weder PNG noch GIF oder JPEG";
 
 /* status bar */
-"ImageOptim will quit when optimizations are complete" = "ImageOptim wird beendet, nachdem die Optimierung fertig ist.";
+"Optimel will quit when optimizations are complete" = "Optimel wird beendet, nachdem die Optimierung fertig ist.";
 
 /* tooltip */
 "Inspecting file" = "Datei wird untersucht";

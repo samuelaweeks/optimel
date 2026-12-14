@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "Služby";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Skryť ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Skryť Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Ukončiť ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Ukončiť Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Skryť ostatné";
@@ -52,8 +52,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Stav";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "O ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "O Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Nastavenia...";
@@ -115,11 +115,11 @@
 /* Menu Item "Help" */
 "504.title" = "Pomocník";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Nápoveda k ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Nápoveda k Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "O programe ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "O programe Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimalizovať znova";
@@ -160,8 +160,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Optimalizovať optimalizované";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "Webové stránky ImageOptim";
+/* Menu Item "Optimel Website" */
+"733.title" = "Webové stránky Optimel";
 
 /* Menu Item "View Source" */
 "735.title" = "Zobraziť zdroj";

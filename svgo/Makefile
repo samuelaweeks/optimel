@@ -1,3 +1,5 @@
+build: all
+
 all: ./build/svgo.js
 
 ./build/svgo.js: ./node_modules/.bin/webpack index.js webpack.config.js
@@ -9,4 +11,4 @@ all: ./build/svgo.js
 clean:
 	-rm -rf build node_modules
 
-.PHONY: clean
+.PHONY: build all clean

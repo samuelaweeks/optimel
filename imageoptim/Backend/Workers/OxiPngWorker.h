@@ -1,5 +1,5 @@
 //
-//  AdvCompWorker.h
+//  OxiPngWorker.h
 //
 //  Created by porneL on 30.wrz.07.
 //
@@ -10,7 +10,16 @@
 @interface OxiPngWorker : CommandWorker {
     NSInteger optlevel;
     BOOL strip;
+    BOOL alpha;
+    BOOL zopfli;
+    NSInteger zopfliIterations;
+    NSInteger timelimit;
 }
 
-- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip file:(Job *)aFile;
+/// Standard OxiPNG pass using its built-in libdeflate compressor.
+- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aFile;
+
+/// Slow, exhaustive pass using OxiPNG's Zopfli deflater. Replaces the
+/// closed-source, x86_64-only PNGOUT binary that ImageOptim used to bundle.
+- (instancetype)initZopfliWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aFile;
 @end

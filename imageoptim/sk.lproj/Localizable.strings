@@ -20,7 +20,7 @@
 "File is neither PNG, GIF nor JPEG" = "Súbor nie je PNG, GIF ani JPEG";
 
 /* status bar */
-"ImageOptim will quit when optimizations are complete" = "ImageOptim bude po dokončení optimalizácií ukončený";
+"Optimel will quit when optimizations are complete" = "Optimel bude po dokončení optimalizácií ukončený";
 
 /* tooltip */
 "Inspecting file" = "Súbor sa skúma";

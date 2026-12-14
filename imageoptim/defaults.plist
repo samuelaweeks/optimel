@@ -22,7 +22,7 @@
 	<true/>
 	<key>PngCrush2Enabled</key>
 	<false/>
-	<key>PngOutEnabled</key>
+	<key>OxiPngZopfliEnabled</key>
 	<true/>
 	<key>PngOutRemoveChunks</key>
 	<true/>

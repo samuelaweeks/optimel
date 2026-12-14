@@ -58,16 +58,19 @@ find_tools() {
     # back to them once it has answered would pick up such a bundle whenever the
     # products directory it named is simply not built yet.
     local candidates=()
+    # scripts/build.sh builds into this checkout's own DerivedData folder,
+    # so it is always safe to prefer.
+    candidates+=("$ROOT_DIR/DerivedData/Build/Products/Release/Optimel.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources")
     local built
     built="$(xcodebuild -project "$ROOT_DIR/imageoptim/ImageOptim.xcodeproj" \
         -target ImageOptim -configuration Release -showBuildSettings 2>/dev/null |
         /usr/bin/awk '/^ *BUILT_PRODUCTS_DIR = /{sub(/^ *BUILT_PRODUCTS_DIR = /, ""); print; exit}')"
     if [ -n "$built" ]; then
-        candidates+=("$built/ImageOptim.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources")
+        candidates+=("$built/Optimel.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources")
     else
         candidates+=(
-            "$ROOT_DIR/imageoptim/build/Release/ImageOptim.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources"
-            "$ROOT_DIR/build/Release/ImageOptim.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources"
+            "$ROOT_DIR/imageoptim/build/Release/Optimel.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources"
+            "$ROOT_DIR/build/Release/Optimel.app/Contents/Frameworks/ImageOptimGPL.framework/Versions/A/Resources"
         )
     fi
 
@@ -473,7 +476,7 @@ fi
 # --- PNG: lossy pngquant and the tools left after Zopfli's removal -----------
 
 echo
-echo "PNG — PngSuite through pngquant, OxiPNG, PNGCrush, PNGOUT and AdvPNG"
+echo "PNG — PngSuite through pngquant, OxiPNG (libdeflate and Zopfli), PNGCrush and AdvPNG"
 
 # PngquantWorker runs first when lossy minification is enabled. At the shipped
 # level 4, its MIN(3, 7 - level) calculation produces -s3; the quality default
@@ -499,19 +502,22 @@ PNGCRUSH_MODES=("plain:" "strip:-rem alla" "brute:-brute" "strip-brute:-rem alla
 PNG_VALID=0
 PNGCRUSH_SUCCEEDED=""
 
-# PNGOUT and AdvPNG are what the shipped defaults actually enable for PNG —
-# PngCrush2Enabled is false there — so a broken or missing bundle copy of either
-# degrades every normal PNG run while the two tools above still pass.
-PNGOUT_AVAILABLE=1
-[ -x "$TOOLS/pngout" ] || { bad "pngout" "not in the bundle, though the shipped defaults enable PngoutWorker"; PNGOUT_AVAILABLE=0; }
+# PNGOUT is gone: OxiPNG's Zopfli mode replaces it. Make sure a stale copy never
+# sneaks back into the bundle.
+[ -e "$TOOLS/pngout" ] && bad "pngout" "still in the bundle, though nothing schedules it any more"
+# AdvPNG is enabled by the shipped defaults (PngCrush2Enabled is false), so a
+# broken or missing bundle copy degrades every normal PNG run.
 ADVPNG_AVAILABLE=1
 [ -x "$TOOLS/advpng" ] || { bad "advpng" "not in the bundle, though the shipped defaults enable AdvCompWorker"; ADVPNG_AVAILABLE=0; }
 
-# PngoutWorker's own argument set. -r and -v are on every run; -k1 appears only
-# when PngOutRemoveChunks is off, and -s1 only for a PNG the app calls large, so
-# each combination the worker can build gets its own run.
-PNGOUT_MODES=("plain:-r" "keep:-k1 -r" "large:-s1 -r" "keep-large:-s1 -k1 -r")
-PNGOUT_SUCCEEDED=""
+# OxiPngWorker's argument sets: the libdeflate pass at the shipped level, the
+# same with --alpha (only when lossy minification is on), and the Zopfli pass
+# that replaced PNGOUT at level 4 and above (fewer iterations here, for speed).
+OXIPNG_MODES=(
+    "plain:-o 4 --interlace off --strip safe"
+    "zopfli:-o max --fast --zopfli --zi 5 --timeout 60 --interlace off --strip safe"
+)
+OXIPNG_LOSSY_ALPHA="-o 4 --interlace off --alpha --strip safe"
 
 for want in "${PNGSUITE_WANTED[@]}"; do
     src=$(find "$CACHE_DIR/pngsuite" -name "$want" -type f 2>/dev/null | head -1)
@@ -549,21 +555,37 @@ for want in "${PNGSUITE_WANTED[@]}"; do
         fi
     fi
 
-    # OxiPngWorker's own argument set: the shipped level with metadata stripping,
-    # written to a separate path rather than in place, as the worker does.
-    out="$WORK_DIR/ox-$want"
+    for oxmode in "${OXIPNG_MODES[@]}"; do
+        oxtag="${oxmode%%:*}"; oxargs="${oxmode#*:}"
+        out="$WORK_DIR/ox-$oxtag-$want"
+        rm -f "$out"
+        "$TOOLS/oxipng" $oxargs --out "$out" -- "$f" >/dev/null 2>&1
+        rc=$?
+        label="oxipng $oxtag $want"
+        if [ "$corrupt" -eq 1 ]; then
+            assert_corrupt_out "$label (corrupt)" "$rc" "$out"
+        elif [ "$rc" -eq 0 ]; then
+            # Without --alpha both passes are lossless: every pixel, including
+            # the colour under fully transparent pixels, must survive.
+            assert_pass "$label" "$f" "$out"
+            assert_same_pixels "$label" "$pixels" "$out"
+        else
+            bad "$label" "exited $rc on a valid PNG"
+        fi
+    done
+
+    # --alpha may rewrite the colour of fully transparent pixels, so only check
+    # that the output is valid.
+    out="$WORK_DIR/ox-alpha-$want"
     rm -f "$out"
-    "$TOOLS/oxipng" --strip=safe -o4 -i0 -a --out "$out" -- "$f" >/dev/null 2>&1
+    "$TOOLS/oxipng" $OXIPNG_LOSSY_ALPHA --out "$out" -- "$f" >/dev/null 2>&1
     rc=$?
     if [ "$corrupt" -eq 1 ]; then
-        assert_corrupt_out "oxipng $want (corrupt)" "$rc" "$out"
+        assert_corrupt_out "oxipng alpha $want (corrupt)" "$rc" "$out"
     elif [ "$rc" -eq 0 ]; then
-        # oxipng copies the input across when it cannot improve on it, so an
-        # already-optimal PNG still leaves a file the worker would compare.
-        assert_pass "oxipng $want" "$f" "$out"
-        assert_same_pixels "oxipng $want" "$pixels" "$out"
+        assert_pass "oxipng alpha $want" "$f" "$out"
     else
-        bad "oxipng $want" "exited $rc on a valid PNG"
+        bad "oxipng alpha $want" "exited $rc on a valid PNG"
     fi
 
     # pngcrush, written to a separate path as the worker does.
@@ -597,62 +619,6 @@ for want in "${PNGSUITE_WANTED[@]}"; do
             bad "$label" "exited $rc on a valid PNG and still wrote an output file"
         else
             skip "$label" "declined this variant, nothing written"
-        fi
-    done
-
-    # pngout, writing the PNG to stdout as the worker does — that is what forces
-    # the progress output onto stderr, which is where the worker reads the size
-    # it needs before it keeps anything.
-    for pomode in "${PNGOUT_MODES[@]}"; do
-        [ "$PNGOUT_AVAILABLE" -eq 1 ] || continue
-        potag="${pomode%%:*}"; poargs="${pomode#*:}"
-        out="$WORK_DIR/po-$potag-$want"
-        rm -f "$out"
-        po_out=$("$TOOLS/pngout" $poargs -v "$f" - 2>&1 >"$out")
-        rc=$?
-        label="pngout $potag $want"
-        # PngoutWorker takes the optimized size from the "Out:" line and keeps the
-        # temp file only once that parse succeeded, so losing the line would make
-        # ImageOptim discard every pngout result. It splits on CR as well as LF,
-        # since pngout writes its progress with CR.
-        po_size_line=0
-        tr '\r' '\n' <<< "$po_out" | grep -Eq '^Out: *[0-9]+' && po_size_line=1
-        if [ "$corrupt" -eq 1 ]; then
-            # Status 2 is pngout's accepted early exit: with an Out: size,
-            # PngoutWorker keeps the file just as it does for status 0. Validate
-            # that output instead of counting every non-zero status as refusal.
-            if { [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; } && [ "$po_size_line" -eq 1 ]; then
-                assert_corrupt_out "$label (corrupt)" 0 "$out"
-            elif [ "$rc" -ge 128 ]; then
-                bad "$label (corrupt)" "died with a signal (exit $rc)"
-            else
-                ok "$label (corrupt input refused; nothing PngoutWorker would keep)"
-            fi
-        elif [ "$rc" -ge 128 ]; then
-            bad "$label" "died with a signal (exit $rc)"
-        # The worker discards every status but 0 and pngout's early-exit 2, and
-        # even those only with a size to hand on, so a file written alongside any
-        # other status is not a result this harness may count.
-        elif { [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; } && [ -s "$out" ] && [ "$po_size_line" -eq 1 ]; then
-            assert_pass "$label" "$f" "$out"
-            assert_same_pixels "$label" "$pixels" "$out"
-            ok "pngout -v still prints the size line PngoutWorker parses for $potag $want"
-            case " $PNGOUT_SUCCEEDED " in
-                *" $potag "*) ;;
-                *) PNGOUT_SUCCEEDED="$PNGOUT_SUCCEEDED $potag" ;;
-            esac
-        elif [ "$rc" -eq 0 ]; then
-            # Exit 0 is a run ImageOptim would keep, so anything missing from it
-            # is a failure rather than pngout declining the variant.
-            if [ ! -s "$out" ]; then
-                bad "$label" "exited 0 without writing anything to stdout"
-            else
-                bad "pngout size probe $potag $want" "no 'Out: <size>' line, so fileSizeOptimized would stay zero"
-            fi
-        else
-            # pngout exits non-zero when it cannot improve on the input, and the
-            # worker keeps nothing in that case either.
-            skip "$label" "declined this variant (exit $rc), nothing the worker would keep"
         fi
     done
 
@@ -709,15 +675,6 @@ if [ "$PNG_VALID" -gt 0 ]; then
             *) bad "pngcrush $pctag" "declined all $PNG_VALID valid PNGs, so PngCrushWorker would never keep an output" ;;
         esac
     done
-    if [ "$PNGOUT_AVAILABLE" -eq 1 ]; then
-        for pomode in "${PNGOUT_MODES[@]}"; do
-            potag="${pomode%%:*}"
-            case " $PNGOUT_SUCCEEDED " in
-                *" $potag "*) ok "pngout $potag produced a result for at least one of the $PNG_VALID valid PNGs" ;;
-                *) bad "pngout $potag" "declined all $PNG_VALID valid PNGs, so PngoutWorker would never keep an output" ;;
-            esac
-        done
-    fi
 fi
 
 # --- GIF: mainline gifsicle --------------------------------------------------

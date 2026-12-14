@@ -188,3 +188,20 @@ libwebp/examples
 libwebp/imageio
 libwebp/sharpyuv
 libwebp/src
+
+# Local Netlify folder
+.netlify
+
+# Xcode per-version build caches
+/*/[0-9][0-9].[0-9]*-*/
+
+# advancecomp 2.6 sources unpacked by advpng/Makefile
+advpng/.version
+advpng/autover.sh
+advpng/compile
+advpng/libdeflate/
+advpng/zopfli/
+
+# Local build output from scripts/build.sh
+/DerivedData/
+zlib/test/
