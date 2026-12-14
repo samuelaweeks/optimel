@@ -26,6 +26,8 @@
 	<true/>
 	<key>PngOutRemoveChunks</key>
 	<true/>
+	<key>WebPEnabled</key>
+	<true/>
 	<key>GifsicleEnabled</key>
 	<true/>
 	<key>AvifEnabled</key>

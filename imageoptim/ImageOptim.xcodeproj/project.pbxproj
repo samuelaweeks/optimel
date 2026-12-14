@@ -53,6 +53,7 @@
 		5A7FB6D71E2C37DD00481B4A /* SvgoWorker.h in Headers */ = {isa = PBXBuildFile; fileRef = 5A7FB6D61E2C37DD00481B4A /* SvgoWorker.h */; };
 		5A7FB6F31E2C37EB00481B4A /* SvgoWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A7FB6F21E2C37EB00481B4A /* SvgoWorker.m */; };
 		5A7FB7261E2C3E1600481B4A /* svgo.js in CopyFiles */ = {isa = PBXBuildFile; fileRef = 5A7FB7251E2C3E1600481B4A /* svgo.js */; };
+		WEBPXWORKERMB00000000000 /* WebpWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = WEBPXWORKERM000000000000 /* WebpWorker.m */; };
 		5A99FE84140AE80600BB2F79 /* Quartz.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5A99FE83140AE80600BB2F79 /* Quartz.framework */; };
 		5AA1B7E9140AC55F00B5707C /* RevealButtonCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A391880140A9B10001B4FD7 /* RevealButtonCell.m */; };
 		5AACA8310CAFE74E004D45CA /* Transformers.m in Sources */ = {isa = PBXBuildFile; fileRef = 5AACA8300CAFE74E004D45CA /* Transformers.m */; };
@@ -101,6 +102,7 @@
 		5F91633A2ADB7A7B00230D34 /* pngquant in CopyFiles */ = {isa = PBXBuildFile; fileRef = 5F9163392ADB7A7B00230D34 /* pngquant */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		5FD569DD21A059A000BC9F82 /* JobProxy.m in Sources */ = {isa = PBXBuildFile; fileRef = 5FD569DC21A059A000BC9F82 /* JobProxy.m */; };
 		5FFC96C1275842310035D0A2 /* oxipng in CopyFiles */ = {isa = PBXBuildFile; fileRef = 5F75B47527583B9B0072F27A /* oxipng */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		WEBPXCOPYFILE00000000000 /* cwebp in CopyFiles */ = {isa = PBXBuildFile; fileRef = WEBPXREFPROXY00000000000 /* cwebp */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		8D11072D0486CEB800E47090 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 29B97316FDCFA39411CA2CEA /* main.m */; settings = {ATTRIBUTES = (); }; };
 /* End PBXBuildFile section */
 
@@ -371,6 +373,20 @@
 			remoteGlobalIDString = EA4311A0229D5FBC00A5503D;
 			remoteInfo = ed25519;
 		};
+		WEBPXPROXY20000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = WEBPXPROJREF000000000000 /* libwebp.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = WEBP0000000000000000PREF;
+			remoteInfo = cwebp;
+		};
+		WEBPXPROXY10000000000000 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = WEBPXPROJREF000000000000 /* libwebp.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = WEBP0000000000000000TOOL;
+			remoteInfo = cwebp;
+		};
 		D047E45F1E7C3CE80036F96B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 5A5811931AD73A630001838D /* Sparkle.xcodeproj */;
@@ -409,6 +425,7 @@
 				5ABE161F1AE5094600861C6B /* pngcrush in CopyFiles */,
 				5ABE15841AE5074900861C6B /* pngout in CopyFiles */,
 				5F91633A2ADB7A7B00230D34 /* pngquant in CopyFiles */,
+				WEBPXCOPYFILE00000000000 /* cwebp in CopyFiles */,
 				5A7FB7261E2C3E1600481B4A /* svgo.js in CopyFiles */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -584,6 +601,9 @@
 		5A8DFBD810C097AC009A5C8E /* Dutch */ = {isa = PBXFileReference; lastKnownFileType = file.plist.strings; name = Dutch; path = nl.lproj/PrefsController.strings; sourceTree = "<group>"; };
 		5A8DFBD910C097B9009A5C8E /* Dutch */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Dutch; path = nl.lproj/Help; sourceTree = "<group>"; };
 		5A8DFBEB10C09812009A5C8E /* Dutch */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Dutch; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		WEBPXPROJREF000000000000 /* libwebp.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = libwebp.xcodeproj; path = ../libwebp/libwebp.xcodeproj; sourceTree = "<group>"; };
+		WEBPXWORKERH000000000000 /* WebpWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WebpWorker.h; sourceTree = "<group>"; };
+		WEBPXWORKERM000000000000 /* WebpWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WebpWorker.m; sourceTree = "<group>"; };
 		5A94A00C102757E5005CC9CB /* French */ = {isa = PBXFileReference; lastKnownFileType = file.plist.strings; name = French; path = fr.lproj/PrefsController.strings; sourceTree = "<group>"; };
 		5A94A00D102757F0005CC9CB /* French */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = French; path = fr.lproj/ImageOptim.strings; sourceTree = "<group>"; };
 		5A94A02610275AFD005CC9CB /* fr */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fr; path = fr.lproj/Help; sourceTree = "<group>"; };
@@ -743,6 +763,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		WEBPXPRODGRP000000000000 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				WEBPXREFPROXY00000000000 /* cwebp */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		080E96DDFE201D6D7F000001 /* Backend */ = {
 			isa = PBXGroup;
 			children = (
@@ -818,6 +846,7 @@
 				5A1943390FF97F86007C3324 /* pngcrush.xcodeproj */,
 				5A728F191836C0EE004D0D73 /* pngquant.xcodeproj */,
 				5A27B956139B03090095FC2F /* release.xcconfig */,
+				WEBPXPROJREF000000000000 /* libwebp.xcodeproj */,
 			);
 			name = "Other Sources";
 			sourceTree = "<group>";
@@ -1057,6 +1086,8 @@
 				5AA9F4371899D063006C64C8 /* PngquantWorker.m */,
 				5AB81F931AE1BE1300719AB7 /* Save.h */,
 				5AB81F941AE1BE1300719AB7 /* Save.m */,
+				WEBPXWORKERH000000000000 /* WebpWorker.h */,
+				WEBPXWORKERM000000000000 /* WebpWorker.m */,
 				5A7FB6D61E2C37DD00481B4A /* SvgoWorker.h */,
 				5A7FB6F21E2C37EB00481B4A /* SvgoWorker.m */,
 				AF00000000000000000000A2 /* AVIFWorker.h */,
@@ -1142,6 +1173,7 @@
 			);
 			dependencies = (
 				5A7FB7241E2C3DF800481B4A /* PBXTargetDependency */,
+				WEBPXTARGDEP000000000000 /* PBXTargetDependency */,
 				5AB114B11B52AEE700A3C73A /* PBXTargetDependency */,
 				5ABE16061AE5089300861C6B /* PBXTargetDependency */,
 				5ABE16081AE5089700861C6B /* PBXTargetDependency */,
@@ -1329,6 +1361,10 @@
 					ProductGroup = 5A5811941AD73A630001838D /* Products */;
 					ProjectRef = 5A5811931AD73A630001838D /* Sparkle.xcodeproj */;
 				},
+				{
+					ProductGroup = WEBPXPRODGRP000000000000 /* Products */;
+					ProjectRef = WEBPXPROJREF000000000000 /* libwebp.xcodeproj */;
+				},
 			);
 			projectRoot = "";
 			targets = (
@@ -1483,6 +1519,13 @@
 			remoteRef = 5FFC96BD275842290035D0A2 /* PBXContainerItemProxy */;
 			sourceTree = BUILT_PRODUCTS_DIR;
 		};
+		WEBPXREFPROXY00000000000 /* cwebp */ = {
+			isa = PBXReferenceProxy;
+			fileType = "compiled.mach-o.executable";
+			path = cwebp;
+			remoteRef = WEBPXPROXY20000000000000 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
 		D047E4601E7C3CE80036F96B /* fileop */ = {
 			isa = PBXReferenceProxy;
 			fileType = "compiled.mach-o.executable";
@@ -1618,6 +1661,7 @@
 				5ABE15811AE5073E00861C6B /* Save.m in Sources */,
 				5AC4CC801AF568E90003AEA2 /* SavingsFormatter.m in Sources */,
 				5A6A56D01B497E210045AA0C /* SharedPrefs.m in Sources */,
+				WEBPXWORKERMB00000000000 /* WebpWorker.m in Sources */,
 				5A7FB6F31E2C37EB00481B4A /* SvgoWorker.m in Sources */,
 				AF00000000000000000000B1 /* AVIFWorker.m in Sources */,
 				BF00000000000000000000B1 /* JXLWorker.m in Sources */,
@@ -1753,6 +1797,11 @@
 			isa = PBXTargetDependency;
 			name = "oxipng-bin";
 			targetProxy = 5FFC969A275842290035D0A2 /* PBXContainerItemProxy */;
+		};
+		WEBPXTARGDEP000000000000 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = cwebp;
+			targetProxy = WEBPXPROXY10000000000000 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 

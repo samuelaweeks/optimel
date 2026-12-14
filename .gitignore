@@ -180,3 +180,11 @@ tests/corpus-cache/
 # this one has to be tracked or `xcodebuild test` has nothing to run.
 !imageoptim/ImageOptim.xcodeproj/xcshareddata/xcschemes/BackendTests.xcscheme
 !imageoptim/ImageOptim.xcodeproj/xcshareddata/xcschemes/ImageOptim.xcscheme
+libwebp/build
+libwebp/CompilationCache.noindex
+libwebp/DerivedData
+libwebp/COPYING
+libwebp/examples
+libwebp/imageio
+libwebp/sharpyuv
+libwebp/src
