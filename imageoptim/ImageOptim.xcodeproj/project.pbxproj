@@ -19,6 +19,8 @@
 		BF00000000000000000000D1 /* cjxl in CopyFiles */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000C1 /* cjxl */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		BF00000000000000000000D2 /* djxl in CopyFiles */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000C2 /* djxl */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		BF00000000000000000000D3 /* jxlinfo in CopyFiles */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000C3 /* jxlinfo */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		CF00000000000000000000D1 /* cjpegli in CopyFiles */ = {isa = PBXBuildFile; fileRef = CF00000000000000000000C1 /* cjpegli */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		CF00000000000000000000D2 /* ssimulacra2 in CopyFiles */ = {isa = PBXBuildFile; fileRef = CF00000000000000000000C2 /* ssimulacra2 */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		AF00000000000000000000B1 /* AVIFWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000A1 /* AVIFWorker.m */; };
 		AF00000000000000000000D1 /* avifenc in CopyFiles */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C1 /* avifenc */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		AF00000000000000000000D2 /* avifdec in CopyFiles */ = {isa = PBXBuildFile; fileRef = AF00000000000000000000C2 /* avifdec */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -422,6 +424,8 @@
 				BF00000000000000000000D1 /* cjxl in CopyFiles */,
 				BF00000000000000000000D2 /* djxl in CopyFiles */,
 				BF00000000000000000000D3 /* jxlinfo in CopyFiles */,
+				CF00000000000000000000D1 /* cjpegli in CopyFiles */,
+				CF00000000000000000000D2 /* ssimulacra2 in CopyFiles */,
 				5ABE16261AE5096D00861C6B /* gifsicle in CopyFiles */,
 				5ABE16241AE5096300861C6B /* jpegoptim in CopyFiles */,
 				5ABE16231AE5095B00861C6B /* jpegtran in CopyFiles */,
@@ -479,6 +483,8 @@
 		BF00000000000000000000A2 /* JXLWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JXLWorker.h; sourceTree = "<group>"; };
 		BF00000000000000000000C1 /* cjxl */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = cjxl; path = ../libjxl/build/cjxl; sourceTree = "<group>"; };
 		BF00000000000000000000C2 /* djxl */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = djxl; path = ../libjxl/build/djxl; sourceTree = "<group>"; };
+		CF00000000000000000000C1 /* cjpegli */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = cjpegli; path = "../libjpeg/build-tools/cjpegli"; sourceTree = "<group>"; };
+		CF00000000000000000000C2 /* ssimulacra2 */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = ssimulacra2; path = "../libjpeg/build-tools/ssimulacra2"; sourceTree = "<group>"; };
 		BF00000000000000000000C3 /* jxlinfo */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = jxlinfo; path = ../libjxl/build/jxlinfo; sourceTree = "<group>"; };
 		AF00000000000000000000A1 /* AVIFWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AVIFWorker.m; sourceTree = "<group>"; };
 		AF00000000000000000000A2 /* AVIFWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AVIFWorker.h; sourceTree = "<group>"; };
@@ -1192,6 +1198,7 @@
 			buildPhases = (
 				AF00000000000000000000E1 /* Build AVIF Tools */,
 				BF00000000000000000000E1 /* Build JPEG XL Tools */,
+				CF00000000000000000000E1 /* Build Jpegli Tools */,
 				5ABE153D1AE5072300861C6B /* Sources */,
 				5ABE153E1AE5072300861C6B /* Frameworks */,
 				5ABE153F1AE5072300861C6B /* Headers */,
@@ -1619,6 +1626,28 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		CF00000000000000000000E1 /* Build Jpegli Tools */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build Jpegli Tools";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/../libjpeg/build-tools/cjpegli",
+				"$(SRCROOT)/../libjpeg/build-tools/ssimulacra2",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${SRCROOT}/../libjpeg/build-jpegli-tools.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		BF00000000000000000000E1 /* Build JPEG XL Tools */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
