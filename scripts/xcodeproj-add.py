@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--target', action='append', default=[])
     ap.add_argument('--sibling', required=True)
     ap.add_argument('--resources', action='store_true')
+    ap.add_argument('--prefix', help="path of the files relative to the sibling's group (default: the sibling's own directory)")
     ap.add_argument('files', nargs='+')
     a = ap.parse_args()
 
@@ -55,7 +56,7 @@ def main():
     sib_line = s[sib.start():s.index('\n', sib.end())]
     sib_path = re.search(r'path = ("[^"]*"|[^;]*);', sib_line).group(1).strip('"')
     # Siblings may be referenced as "Backend/Job.m" from a group without a path.
-    prefix = os.path.dirname(sib_path)
+    prefix = os.path.dirname(sib_path) if a.prefix is None else a.prefix
     grp = re.search(r'\n\t\t(\w+) /\* [^*]* \*/ = \{\n\t\t\tisa = PBXGroup;\n\t\t\tchildren = \((?:(?!\);).)*?%s /\*' % sib_id, s, re.S)
     if not grp:
         sys.exit('group of %s not found' % a.sibling)

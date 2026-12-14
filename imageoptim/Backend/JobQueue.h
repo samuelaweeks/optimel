@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)cleanup;
 - (NSNumber *)queueCount;
 @property (assign, atomic) BOOL isBusy;
+/// Pausing lets running tools finish but starts nothing new until resumed.
+@property (assign, nonatomic) BOOL paused;
 
 - (nullable instancetype)initWithCPUs:(NSInteger)cpus dirs:(NSInteger)dirs files:(NSInteger)fileops defaults:(NSUserDefaults *)defaults;
 @end

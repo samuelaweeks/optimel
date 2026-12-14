@@ -21,9 +21,17 @@
     return self;
 }
 
+- (void)windowDidLoad {
+    [super windowDidLoad];
+    // Quality and optimization effort moved to the main window's sidebar,
+    // where they can be changed while working. Preferences keeps the rest.
+    while (self.tabs.numberOfTabViewItems > 1) {
+        [self.tabs removeTabViewItem:[self.tabs tabViewItemAtIndex:1]];
+    }
+}
+
 - (IBAction)showLossySettings:(id)sender {
     [self showWindow:sender];
-    [self.tabs selectTabViewItemAtIndex:1];
 }
 
 - (IBAction)showHelp:(id)sender {

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7A357B816C5402B3EB80FFBD /* InspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0727A126A8E439336F59078E /* InspectorView.swift */; };
 		754B5FCB43011AFA229081F9 /* OutputLocationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */; };
 		0D6E2E13431EBE6CAF30300D /* OutputLocation.m in Sources */ = {isa = PBXBuildFile; fileRef = 5545D6FFF040D2105B0AA30E /* OutputLocation.m */; };
 		BF00000000000000000000B1 /* JXLWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000A1 /* JXLWorker.m */; };
@@ -455,6 +456,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		3D39ABC57B029E3036AE9B2B /* CommandLine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CommandLine.h; sourceTree = "<group>"; };
+		D01F4666386F18B76E4A3956 /* Optimel-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Optimel-Bridging-Header.h; sourceTree = "<group>"; };
+		0727A126A8E439336F59078E /* InspectorView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = InspectorView.swift; path = Inspector/InspectorView.swift; sourceTree = "<group>"; };
 		EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OutputLocationTests.m; sourceTree = "<group>"; };
 		5545D6FFF040D2105B0AA30E /* OutputLocation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = OutputLocation.m; path = Backend/OutputLocation.m; sourceTree = "<group>"; };
 		4070D423E2FDEA166EAF0968 /* OutputLocation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OutputLocation.h; path = Backend/OutputLocation.h; sourceTree = "<group>"; };
@@ -830,6 +834,7 @@
 		29B97315FDCFA39411CA2CEA /* Other Sources */ = {
 			isa = PBXGroup;
 			children = (
+				3D39ABC57B029E3036AE9B2B /* CommandLine.h */,
 				5A48B74A1423F3AD00AE15FB /* Makefile */,
 				5A4554F81025EBE900A69944 /* optimal_file_list */,
 				5AF9013A0ED8D68200F3965B /* Sparkle */,
@@ -988,6 +993,8 @@
 		5ABD7B881AE45FEA00E7AB4B /* Frontend */ = {
 			isa = PBXGroup;
 			children = (
+				D01F4666386F18B76E4A3956 /* Optimel-Bridging-Header.h */,
+				0727A126A8E439336F59078E /* InspectorView.swift */,
 				5A34A632140EEDB900DE44D2 /* DragDropImageView.h */,
 				5A34A633140EEDB900DE44D2 /* DragDropImageView.m */,
 				5AF8536A1B49F21C00CF76F5 /* FadeView.h */,
@@ -1692,6 +1699,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7A357B816C5402B3EB80FFBD /* InspectorView.swift in Sources */,
 				5A34A634140EEDB900DE44D2 /* DragDropImageView.m in Sources */,
 				5AF8536C1B49F21C00CF76F5 /* FadeView.m in Sources */,
 				5ABE16D01AE5AD0200861C6B /* FilesController.m in Sources */,
@@ -2310,6 +2318,9 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel;
 				PRODUCT_NAME = Optimel;
+				SWIFT_OBJC_BRIDGING_HEADER = "Optimel-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "Optimel-Swift.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
@@ -2335,6 +2346,9 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.samuelaweeks.optimel;
 				PRODUCT_NAME = Optimel;
+				SWIFT_OBJC_BRIDGING_HEADER = "Optimel-Bridging-Header.h";
+				SWIFT_OBJC_INTERFACE_HEADER_NAME = "Optimel-Swift.h";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};

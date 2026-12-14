@@ -13,7 +13,8 @@
 
 - (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
     if (self = [super initWithFile:aJob]) {
-        optlevel = MAX(2, MIN(level, 6));
+        // Fast (0-1) uses OxiPNG's quicker -o1; Normal and up map directly.
+        optlevel = MAX(1, MIN(level, 6));
         strip = aStrip;
         alpha = anAlpha;
         zopfli = NO;
@@ -79,6 +80,19 @@
     [task setStandardOutput:devnull];
 
     [self launchTask];
+
+    if (zopfli) {
+        // OxiPNG's own --timeout is only checked between trials, and a single
+        // Zopfli trial on a large image can run for minutes. Enforce a hard
+        // limit; the normal OxiPNG pass's result is kept if this one is cut off.
+        NSTask *zopfliTask = task;
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(timelimit + 5) * NSEC_PER_SEC),
+                       dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+                           if (zopfliTask.isRunning) {
+                               [zopfliTask terminate];
+                           }
+                       });
+    }
 
     BOOL ok = [self waitUntilTaskExit];
 

@@ -704,9 +704,12 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         if (pngcrushEnabled) [worker_list addObject:[[PngCrushWorker alloc] initWithLevel:level defaults:defs file:self]];
         if (oxipngEnabled) {
             [worker_list addObject:[[OxiPngWorker alloc] initWithLevel:level stripMetadata:removePNGChunks optimizeAlpha:lossyEnabled file:self]];
-            // Zopfli takes over PNGOUT's old role: the slow, strongest pass, only
-            // at "Extra" effort and above.
-            if (zopfliEnabled && level >= 4) {
+            // Zopfli takes over PNGOUT's old role: the slow, strongest pass.
+            // "Extra" runs it on PNGs up to 1 MB, where it pays off (typically
+            // 2-4% smaller); on bigger images it takes minutes for ~0.01%.
+            // "Insane" runs it on everything, under a hard time limit.
+            BOOL zopfliWorthIt = level >= 6 || (level >= 4 && input.byteSize <= 1024 * 1024);
+            if (zopfliEnabled && zopfliWorthIt) {
                 [worker_list addObject:[[OxiPngWorker alloc] initZopfliWithLevel:level stripMetadata:removePNGChunks optimizeAlpha:lossyEnabled file:self]];
             }
         }
