@@ -17,6 +17,8 @@
 #import "Workers/AVIFWorker.h"
 #import "Workers/JXLWorker.h"
 #import "Workers/WebpWorker.h"
+#import "OutputLocation.h"
+#import <ImageIO/ImageIO.h>
 #import <sys/xattr.h>
 #import "log.h"
 #include "ResultsDb.h"
@@ -45,6 +47,8 @@
 @property (assign) BOOL isDone;
 @property (assign) BOOL isFailed;
 @property (readwrite, nullable) File *initialInput, *unoptimizedInput, *wipInput, *savedOutput, *revertFile;
+@property (readwrite, nullable) OutputSettings *outputSettings;
+@property (readwrite, nullable) NSURL *outputPath;
 @end
 
 @implementation Job {
@@ -52,6 +56,7 @@
     BOOL preserveDates;
 }
 
+@synthesize batch, outputSettings, outputPath, discardsReplacedOriginal;
 @synthesize workersPreviousResults, filePath, displayName, statusText, statusOrder, statusImageName, bestToolName, isFailed, isDone;
 
 - (instancetype)initWithFilePath:(nonnull NSURL *)aPath resultsDatabase:(nullable ResultsDb *)aDb {
@@ -276,8 +281,19 @@
     return NO;
 }
 
+- (BOOL)writesSeparateOutput {
+    OutputSettings *settings = self.outputSettings;
+    return settings && !settings.replacesOriginals;
+}
+
 - (BOOL)canRevert {
-    return self.revertFile && self.isDone && !stopping;
+    if (!self.isDone || stopping) return NO;
+    if ([self writesSeparateOutput]) {
+        // "Revert" removes the separate output; the original was never touched.
+        NSURL *output = self.outputPath;
+        return output && IOIsOutputOfSource(output, filePath);
+    }
+    return self.revertFile != nil;
 }
 
 - (BOOL)revert {
@@ -285,6 +301,19 @@
         return NO;
     }
     [self cleanup];
+
+    if ([self writesSeparateOutput]) {
+        NSURL *output = self.outputPath;
+        NSError *err = nil;
+        if (![self trashFileAtURL:output resultingItemURL:nil error:&err]) {
+            IOWarn(@"Can't remove output %@: %@", output.path, err);
+            return NO;
+        }
+        self.outputPath = nil;
+        [self setNewFileInitial:[[File alloc] initWithData:[NSData dataWithContentsOfURL:filePath] fromPath:filePath]];
+        [self setStatus:@"noopt" order:6 text:NSLocalizedString(@"Optimized copy moved to the Trash", @"tooltip")];
+        return YES;
+    }
 
     File *revertFile = self.revertFile;
 
@@ -311,157 +340,225 @@
     return YES;
 }
 
+/// Checks a file that is about to replace or accompany the original: right
+/// size, and (for formats ImageIO reads) a decodable image.
+static BOOL IOVerifyWrittenFile(NSURL *url, NSUInteger expectedSize) {
+    NSUInteger size = (NSUInteger)[File byteSize:url];
+    if (size != expectedSize || size == 0) {
+        IOWarn("Written file %@ is %lu bytes, %lu expected", url.path, (unsigned long)size, (unsigned long)expectedSize);
+        return NO;
+    }
+    CGImageSourceRef src = CGImageSourceCreateWithURL((__bridge CFURLRef)url, NULL);
+    if (!src) {
+        return YES; // not a format ImageIO handles (e.g. SVG)
+    }
+    BOOL ok = YES;
+    if (CGImageSourceGetType(src)) {
+        ok = CGImageSourceGetCount(src) > 0 && CGImageSourceGetStatusAtIndex(src, 0) == kCGImageStatusComplete;
+        if (!ok) IOWarn("Written file %@ doesn't decode", url.path);
+    }
+    CFRelease(src);
+    return ok;
+}
+
+/// A temporary path next to `target`, on the same volume, so the final step
+/// can be an atomic rename.
+static NSURL *IOSiblingTempURL(NSURL *target) {
+    NSString *name = [NSString stringWithFormat:@".%@.optimel-%@.tmp", target.lastPathComponent, [NSUUID UUID].UUIDString];
+    return [[target URLByDeletingLastPathComponent] URLByAppendingPathComponent:name isDirectory:NO];
+}
+
+- (void)copyAttributesFrom:(NSURL *)from to:(NSURL *)to {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSDictionary *attrs = [fm attributesOfItemAtPath:from.path error:nil];
+    if (!attrs) return;
+    NSMutableDictionary *transfer = [NSMutableDictionary new];
+    if (preserveDates) {
+        if (attrs.fileCreationDate) transfer[NSFileCreationDate] = attrs.fileCreationDate;
+        if (attrs.fileModificationDate) transfer[NSFileModificationDate] = attrs.fileModificationDate;
+    }
+    if (preservePermissions && attrs[NSFilePosixPermissions]) {
+        transfer[NSFilePosixPermissions] = attrs[NSFilePosixPermissions];
+    }
+    if (transfer.count) {
+        NSError *err = nil;
+        if (![fm setAttributes:transfer ofItemAtPath:to.path error:&err]) {
+            IOWarn("Could not copy attributes to %@ %@", to.path, err);
+        }
+    }
+}
+
+/// Writes `data` (a file on disk) as the separate output of this job, without
+/// touching the original. The write is atomic: a temporary file next to the
+/// destination is checked and then renamed into place.
+- (nullable NSURL *)writeOutputFrom:(File *)data {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSError *error = nil;
+
+    NSURL *desired = [self.outputSettings outputURLForSource:filePath batch:self.batch];
+    NSURL *outputDir = [desired URLByDeletingLastPathComponent];
+    if (![fm createDirectoryAtURL:outputDir withIntermediateDirectories:YES attributes:nil error:&error]) {
+        IOWarn("Can't create output folder %@ %@", outputDir.path, error);
+        return nil;
+    }
+
+    NSURL *dest = IOAvailableOutputURL(desired, filePath);
+    NSURL *tmp = IOSiblingTempURL(dest);
+
+    if (![fm copyItemAtURL:data.path toURL:tmp error:&error]) {
+        IOWarn("Can't write %@ %@", tmp.path, error);
+        return nil;
+    }
+    if (!IOVerifyWrittenFile(tmp, data.byteSize)) {
+        [fm removeItemAtURL:tmp error:nil];
+        return nil;
+    }
+
+    [self copyAttributesFrom:filePath to:tmp];
+    [self removeExtendedAttrAtURL:tmp];
+    IOMarkAsOutput(tmp, filePath);
+
+    if (0 != rename(tmp.fileSystemRepresentation, dest.fileSystemRepresentation)) {
+        IOWarn("Can't move %@ to %@: %s", tmp.path, dest.path, strerror(errno));
+        [fm removeItemAtURL:tmp error:nil];
+        return nil;
+    }
+    [dest removeAllCachedResourceValues];
+    return dest;
+}
+
+/// Replaces the original with the optimized file. The original is swapped
+/// out atomically (it's never missing, even briefly), and only moved to the
+/// Trash once the new file is in place.
+- (BOOL)saveResultReplacingOriginal:(File *)fileToSave {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSError *error = nil;
+    NSURL *enclosingDir = [filePath URLByDeletingLastPathComponent];
+
+    if (![fm isWritableFileAtPath:enclosingDir.path]) {
+        IOWarn("The file %@ is in non-writeable directory %@", filePath.path, enclosingDir.path);
+        return NO;
+    }
+
+    NSURL *tmp = IOSiblingTempURL(filePath);
+    if (![fm copyItemAtURL:fileToSave.path toURL:tmp error:&error]) {
+        IOWarn("Can't write %@ %@", tmp.path, error);
+        return NO;
+    }
+    if (!IOVerifyWrittenFile(tmp, fileToSave.byteSize)) {
+        [fm removeItemAtURL:tmp error:nil];
+        return NO;
+    }
+    if (preserveDates) {
+        NSDictionary *attrs = [fm attributesOfItemAtPath:filePath.path error:nil];
+        if (attrs.fileModificationDate) {
+            [fm setAttributes:@{NSFileModificationDate: attrs.fileModificationDate} ofItemAtPath:tmp.path error:nil];
+        }
+    }
+
+    // The original keeps existing under this name until it's safely in the Trash.
+    NSString *ext = filePath.pathExtension;
+    NSString *backupName = [NSString stringWithFormat:@"%@ (original)", filePath.lastPathComponent.stringByDeletingPathExtension];
+    if (ext.length) backupName = [backupName stringByAppendingPathExtension:ext];
+    NSURL *backupURL = [enclosingDir URLByAppendingPathComponent:backupName isDirectory:NO];
+    if ([fm fileExistsAtPath:backupURL.path]) {
+        backupName = [NSString stringWithFormat:@".%@.optimel-original-%@", filePath.lastPathComponent, [NSUUID UUID].UUIDString];
+        backupURL = [enclosingDir URLByAppendingPathComponent:backupName isDirectory:NO];
+    }
+
+    NSURL *resulting = nil;
+    if (![fm replaceItemAtURL:filePath withItemAtURL:tmp backupItemName:backupName
+                      options:NSFileManagerItemReplacementWithoutDeletingBackupItem
+             resultingItemURL:&resulting error:&error]) {
+        IOWarn("Can't replace %@ %@", filePath.path, error);
+        NSURL *displaced = error.userInfo[@"NSFileOriginalItemLocationKey"];
+        if (displaced && ![fm fileExistsAtPath:filePath.path]) {
+            [fm moveItemAtURL:displaced toURL:filePath error:nil];
+        }
+        [fm removeItemAtURL:tmp error:nil];
+        return NO;
+    }
+    if (resulting) {
+        filePath = [resulting copy];
+    }
+
+    if (self.discardsReplacedOriginal && [fm fileExistsAtPath:backupURL.path]) {
+        // e.g. the share extension's private copy: nothing for the Trash.
+        [fm removeItemAtURL:backupURL error:nil];
+    } else if ([fm fileExistsAtPath:backupURL.path]) {
+        NSURL *trashed = nil;
+        NSURL *revertURL = backupURL;
+        if ([self trashFileAtURL:backupURL resultingItemURL:&trashed error:&error] && trashed) {
+            revertURL = trashed;
+        } else {
+            // Some network volumes have no Trash. Keep the original next to
+            // the file rather than deleting it.
+            IOWarn("Can't trash %@, leaving it in place: %@", backupURL.path, error);
+        }
+        if (!self.revertFile) {
+            self.revertFile = [self.unoptimizedInput copyOfPath:revertURL size:self.unoptimizedInput.byteSize];
+        }
+    }
+
+    [filePath removeAllCachedResourceValues];
+    [self removeExtendedAttrAtURL:filePath];
+    return YES;
+}
+
 - (BOOL)saveResult {
     File *fileToSave = self.wipInput;
     @try {
-        NSFileManager *fm = [NSFileManager defaultManager];
-
-        NSError *error = nil;
-        NSURL *moveFromPath = fileToSave.path;
-        NSURL *enclosingDir = [filePath URLByDeletingLastPathComponent];
-
-        // Dropbox is super buggy and actually loses files when they're moved/trashed quickly
-        BOOL isDropboxFolder = [fm fileExistsAtPath:[enclosingDir URLByAppendingPathComponent:@".dropbox"].path] || [filePath.path containsString: @"/Dropbox/"];
-        IOWarn("Detected path %@ is inside Dropbox. Will try to avoid Dropbox's bugs.", filePath);
-
-        if (![fm isWritableFileAtPath:enclosingDir.path]) {
-            IOWarn("The file %@ is in non-writeable directory %@", filePath.path, enclosingDir.path);
-            return NO;
-        }
-
-        if (!isDropboxFolder && preservePermissions) {
-            NSString *writeToFilename = [[NSString stringWithFormat:@".%@~imageoptim", [filePath.lastPathComponent stringByDeletingPathExtension]] stringByAppendingPathExtension:filePath.pathExtension];
-            NSURL *writeToURL = [enclosingDir URLByAppendingPathComponent:writeToFilename];
-            NSString *writeToPath = writeToURL.path;
-
-            if ([fm fileExistsAtPath:writeToPath]) {
-                if ([self trashFileAtURL:writeToURL resultingItemURL:nil error:&error]) {
-                } else {
-                    IOWarn("%@", error);
-                    error = nil;
-                    if (![fm removeItemAtURL:writeToURL error:&error]) {
-                        IOWarn("%@", error);
-                        return NO;
-                    }
-                }
-            }
-
-            // move destination to temporary location that will be overwritten
-            if (![fm moveItemAtURL:filePath toURL:writeToURL error:&error]) {
-                IOWarn("Can't move to %@ %@", writeToPath, error);
-                return NO;
-            }
-
-            // copy original data for trashing under original file name
-            if (![fm copyItemAtURL:writeToURL toURL:filePath error:&error]) {
-                IOWarn("Can't write to %@ %@", filePath.path, error);
-                return NO;
-            }
-
-            NSData *data = [NSData dataWithContentsOfURL:fileToSave.path];
-            if (!data) {
-                IOWarn("Unable to read %@", fileToSave.path);
-                return NO;
-            }
-
-            if ([data length] != fileToSave.byteSize) {
-                IOWarn("Temp file size %u does not match expected %u in %@ for %@", (unsigned int)[data length], (unsigned int)fileToSave.byteSize, fileToSave.path, filePath.path);
-                return NO;
-            }
-
-            if ([data length] < 30) {
-                IOWarn("File %@ is suspiciously small, could be truncated", fileToSave.path);
-                return NO;
-            }
-
-            // overwrite old file that is under temporary name (so only content is replaced, not file metadata)
-            NSFileHandle *writehandle = [NSFileHandle fileHandleForWritingToURL:writeToURL error:nil];
-            if (!writehandle) {
-                IOWarn("Unable to open %@ for writing. Check file permissions.", filePath.path);
-                return NO;
-            }
-
-            [writehandle writeData:data]; // this throws on failure
-            [writehandle truncateFileAtOffset:[data length]];
-            [writehandle closeFile];
-
-            moveFromPath = writeToURL;
-        }
-
-        if (preserveDates) {
-            NSDictionary *originalAttributes = [fm attributesOfItemAtPath:filePath.path error:&error];
-            if (error != NULL) {
-                IOWarn("Can't get attributes for %@ %@", filePath.path, error);
-                return NO;
-            }
-
-            NSDictionary *attributesToTransfer = [NSDictionary dictionaryWithObjectsAndKeys:[originalAttributes fileCreationDate], NSFileCreationDate, [originalAttributes fileModificationDate], NSFileModificationDate, NULL];
-            [fm setAttributes:attributesToTransfer ofItemAtPath:moveFromPath.path error:&error];
-            if (error != NULL) {
-                IOWarn("Could not set creation and modification date for %@ %@", filePath.path, error);
-                return NO;
-            }
-        }
-
-        NSURL *revertPathTmp;
-        if (!isDropboxFolder && [self trashFileAtURL:filePath resultingItemURL:&revertPathTmp error:&error]) {
-            if (!self.revertFile) {
-                File *previous = self.unoptimizedInput;
-                self.revertFile = [previous copyOfPath:revertPathTmp size:previous.byteSize];
-            }
+        if ([self writesSeparateOutput]) {
+            NSURL *dest = [self writeOutputFrom:fileToSave];
+            if (!dest) return NO;
+            self.outputPath = dest;
+            self.savedOutput = [fileToSave copyOfPath:dest size:fileToSave.byteSize];
         } else {
-            IOWarn("Can't trash %@ %@", filePath.path, error);
-            NSString *backupFileName = [[[filePath lastPathComponent] stringByAppendingString:@"~bak"] stringByAppendingPathExtension:[filePath pathExtension]];
-            NSURL *backupPath = [enclosingDir URLByAppendingPathComponent:backupFileName];
-
-            BOOL moved = [fm moveItemAtURL:filePath toURL:backupPath error:&error];
-            if (!moved) {
-                [fm removeItemAtURL:backupPath error:nil];
-                moved = [fm moveItemAtURL:filePath toURL:backupPath error:&error];
-            }
-
-            if (moved) {
-                if (isDropboxFolder) {
-                    sleep(1); // give the buggy thing time to sync
-                }
-                NSURL *trashedPath = nil;
-                if ([fm trashItemAtURL:backupPath resultingItemURL:&trashedPath error:nil]) {
-                    backupPath = trashedPath;
-                }
-
-                if (!self.revertFile && backupPath) {
-                    self.revertFile = [self.unoptimizedInput copyOfPath:backupPath];
-                }
-            } else {
-                IOWarn("Can't move to %@ %@", backupPath, error);
-                return NO;
-            }
+            if (![self saveResultReplacingOriginal:fileToSave]) return NO;
+            self.outputPath = filePath;
+            self.savedOutput = [fileToSave copyOfPath:filePath size:fileToSave.byteSize];
         }
-
-        if (![fm moveItemAtURL:moveFromPath toURL:filePath error:&error]) {
-            IOWarn("Failed to move from %@ to %@; %@", moveFromPath.path, filePath.path, error);
-            return NO;
-        }
-
-        [filePath removeAllCachedResourceValues];
-        self.savedOutput = [fileToSave copyOfPath:filePath size:fileToSave.byteSize];
         [self setFileOptimized:nil];
-        if (isDropboxFolder) {
-            sleep(1); // give the buggy thing time to sync
-        }
-        [self removeExtendedAttrAtURL:filePath];
     }
     @catch (NSException *e) {
         IOWarn("Exception thrown %@ while saving %@", e, filePath.path);
         return NO;
     }
-
     return YES;
+}
+
+/// Short, human-readable location of an output, e.g. "Optimized/photo.png".
+- (NSString *)displayPathOfOutput:(NSURL *)output {
+    NSURL *sourceDir = [filePath URLByDeletingLastPathComponent];
+    NSArray *o = output.pathComponents, *d = sourceDir.pathComponents;
+    if (o.count > d.count && [[o subarrayWithRange:NSMakeRange(0, d.count)] isEqualToArray:d]) {
+        return [[o subarrayWithRange:NSMakeRange(d.count, o.count - d.count)] componentsJoinedByString:@"/"];
+    }
+    return [output.path stringByAbbreviatingWithTildeInPath];
+}
+
+/// When a file can't be made any smaller, a separate-output run still copies
+/// it, so the output folder is a complete set.
+- (void)copyUnoptimizedToOutput {
+    if (stopping || ![self writesSeparateOutput] || !self.outputSettings.copyUnoptimized) {
+        return;
+    }
+    File *source = self.unoptimizedInput;
+    if (!source) return;
+    NSURL *dest = [self writeOutputFrom:source];
+    if (dest) {
+        self.outputPath = dest;
+        self.savedOutput = [source copyOfPath:dest size:source.byteSize];
+        [self setStatus:@"noopt" order:5 text:[NSString stringWithFormat:NSLocalizedString(@"Already optimal — copied unchanged to %@", @"tooltip"), [self displayPathOfOutput:dest]]];
+    } else {
+        [self setError:NSLocalizedString(@"Couldn't copy the file to the output folder", @"tooltip")];
+    }
 }
 
 - (void)setNooptStatus {
     [self setFileOptimized:nil]; // Needed to update 0% optimized display
     [self setStatus:@"noopt" order:5 text:NSLocalizedString(@"File cannot be optimized any further", @"tooltip")];
+    [self copyUnoptimizedToOutput];
     self.isDone = YES;
     [self stopAllWorkers];
 }
@@ -472,7 +569,9 @@
         BOOL saved = [self saveResult];
         self.isDone = YES;
         [self stopAllWorkers];
-        if (saved) {
+        if (saved && [self writesSeparateOutput]) {
+            [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Optimized with %@ — saved to %@", @"tooltip"), bestToolName, [self displayPathOfOutput:self.outputPath]]];
+        } else if (saved) {
             [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Optimized successfully with %@", @"tooltip"), bestToolName]];
         } else {
             [self setError:NSLocalizedString(@"Optimized file could not be saved", @"tooltip")];
@@ -500,6 +599,7 @@
         workers = [[NSMutableArray alloc] initWithCapacity:10];
         preservePermissions = [defaults boolForKey:@"PreservePermissions"];
         preserveDates = [defaults boolForKey:@"PreserveDates"];
+        self.outputSettings = [OutputSettings settingsFromDefaults:defaults];
 
         BOOL isQueueUnderUtilized = queue.operationCount < queue.maxConcurrentOperationCount;
         if (isQueueUnderUtilized) {
@@ -543,6 +643,12 @@
 
     BOOL hasChangedSinceLastSave = self.savedOutput && self.savedOutput.byteSize != input.byteSize;
     BOOL hasBeenRunBefore = self.initialInput && !hasChangedSinceLastSave;
+    if ([self writesSeparateOutput]) {
+        // Separate outputs always start again from the untouched original, so
+        // trying new settings never compounds lossy re-compression.
+        hasBeenRunBefore = NO;
+        hasChangedSinceLastSave = YES;
+    }
 
     // if file hasn't changed since last optimization, keep previous byteSizeOriginal, etc.
     if (!hasBeenRunBefore || hasChangedSinceLastSave) {
@@ -553,7 +659,7 @@
     }
 
     NSFileManager *fm = [NSFileManager defaultManager];
-    if (![fm isWritableFileAtPath:filePath.path]) {
+    if (![self writesSeparateOutput] && ![fm isWritableFileAtPath:filePath.path]) {
         [self setError:NSLocalizedString(@"Optimized file could not be saved", @"tooltip")];
         return;
     }

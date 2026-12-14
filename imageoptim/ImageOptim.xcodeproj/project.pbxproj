@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		754B5FCB43011AFA229081F9 /* OutputLocationTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */; };
+		0D6E2E13431EBE6CAF30300D /* OutputLocation.m in Sources */ = {isa = PBXBuildFile; fileRef = 5545D6FFF040D2105B0AA30E /* OutputLocation.m */; };
 		BF00000000000000000000B1 /* JXLWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000A1 /* JXLWorker.m */; };
 		BF00000000000000000000D1 /* cjxl in CopyFiles */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000C1 /* cjxl */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		BF00000000000000000000D2 /* djxl in CopyFiles */ = {isa = PBXBuildFile; fileRef = BF00000000000000000000C2 /* djxl */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -453,6 +455,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OutputLocationTests.m; sourceTree = "<group>"; };
+		5545D6FFF040D2105B0AA30E /* OutputLocation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = OutputLocation.m; path = Backend/OutputLocation.m; sourceTree = "<group>"; };
+		4070D423E2FDEA166EAF0968 /* OutputLocation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = OutputLocation.h; path = Backend/OutputLocation.h; sourceTree = "<group>"; };
 		BF00000000000000000000A1 /* JXLWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JXLWorker.m; sourceTree = "<group>"; };
 		BF00000000000000000000A2 /* JXLWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JXLWorker.h; sourceTree = "<group>"; };
 		BF00000000000000000000C1 /* cjxl */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.executable"; name = cjxl; path = ../libjxl/build/cjxl; sourceTree = "<group>"; };
@@ -768,6 +773,8 @@
 		080E96DDFE201D6D7F000001 /* Backend */ = {
 			isa = PBXGroup;
 			children = (
+				5545D6FFF040D2105B0AA30E /* OutputLocation.m */,
+				4070D423E2FDEA166EAF0968 /* OutputLocation.h */,
 				5ABE15441AE5072300861C6B /* Supporting Files */,
 				5ABE15521AE5072300861C6B /* Tests */,
 				5AE54DE50CAEF51300903DF4 /* Workers */,
@@ -1018,6 +1025,7 @@
 		5ABE15521AE5072300861C6B /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				EED84C0E25B852C5D32B7220 /* OutputLocationTests.m */,
 				5ABE15531AE5072300861C6B /* Supporting Files */,
 				5ABE15551AE5072300861C6B /* BackendTests.m */,
 				FD00000000000000000001 /* FormatDetectionTests.m */,
@@ -1635,6 +1643,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0D6E2E13431EBE6CAF30300D /* OutputLocation.m in Sources */,
 				5ABE15781AE5073E00861C6B /* AdvCompWorker.m in Sources */,
 				5ABE15791AE5073E00861C6B /* CommandWorker.m in Sources */,
 				5ABE157A1AE5073E00861C6B /* DirScanner.m in Sources */,
@@ -1665,6 +1674,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				754B5FCB43011AFA229081F9 /* OutputLocationTests.m in Sources */,
 				5A34D0031AEF6DA300A154E4 /* BackendTests.m in Sources */,
 				FD00000000000000000002 /* FormatDetectionTests.m in Sources */,
 			);

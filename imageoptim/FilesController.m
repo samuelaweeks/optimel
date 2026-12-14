@@ -11,6 +11,9 @@
 #import "ResultsDb.h"
 #import "JobQueue.h"
 #import "JobProxy.h"
+#import "Backend/OutputLocation.h"
+
+extern int quitWhenDone;
 
 @interface FilesController ()
 
@@ -97,7 +100,11 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
 - (BOOL)tableView:(NSTableView *)aTableView writeRowsWithIndexes:(NSIndexSet *)rowIndexes toPasteboard:(NSPasteboard *)pboard {
     if (!isEnabled) return NO;
 
-    NSArray *fileUrls = [[[self arrangedObjects] objectsAtIndexes:rowIndexes] valueForKey:@"filePath"];
+    // Dragging a finished row out of the list drags the optimized copy.
+    NSMutableArray<NSURL *> *fileUrls = [NSMutableArray new];
+    for (JobProxy *f in [[self arrangedObjects] objectsAtIndexes:rowIndexes]) {
+        [fileUrls addObject:f.resultURL];
+    }
 
     NSUInteger count = [fileUrls count];
     if (count) {
@@ -132,7 +139,7 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
 
             BOOL mouseIsInside = NSMouseInRect(mouseLocation, infoButtonRect, [aTableView isFlipped]);
             if (mouseIsInside) {
-                return f.filePath.path;
+                return f.resultURL.path;
             }
         }
 
@@ -210,7 +217,13 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
     } else {
         NSArray *paths = [pboard propertyListForType:NSFilenamesPboardType];
         nextInsertRow = row;
-        [self performSelectorInBackground:@selector(addPaths:) withObject:paths];
+        // Holding ⌥ while dropping asks where to save this batch.
+        BOOL askForFolder = ([NSEvent modifierFlags] & NSEventModifierFlagOption) != 0;
+        NSMutableArray *urls = [NSMutableArray arrayWithCapacity:[paths count]];
+        for (NSString *path in paths) {
+            [urls addObject:[NSURL fileURLWithPath:path]];
+        }
+        [self addURLsInBackground:urls askForFolder:askForFolder];
     }
 
     [[aTableView window] makeKeyAndOrderFront:aTableView];
@@ -269,8 +282,63 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
     return [self addURLs:paths filesOnly:NO];
 }
 
-/** filesOnly indicates that paths do not contain any directories or symlinks */
 - (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)filesOnly {
+    return [self addURLs:paths filesOnly:filesOnly batch:nil];
+}
+
+- (void)addURLsInBackground:(NSArray<NSURL *> *)paths askForFolder:(BOOL)askForFolder {
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        if (askForFolder) {
+            NSURL *folder = [self askForOutputFolderNear:paths.firstObject];
+            if (folder) {
+                [self addURLs:paths filesOnly:NO folderOverride:folder];
+            }
+        } else {
+            [self addURLs:paths filesOnly:NO batch:nil];
+        }
+    });
+}
+
+/// Shows a folder picker for one batch. Safe to call from any thread.
+- (NSURL *)askForOutputFolderNear:(NSURL *)firstPath {
+    __block NSURL *chosen = nil;
+    void (^ask)(void) = ^{
+        NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
+        NSOpenPanel *panel = [NSOpenPanel openPanel];
+        panel.canChooseFiles = NO;
+        panel.canChooseDirectories = YES;
+        panel.canCreateDirectories = YES;
+        panel.allowsMultipleSelection = NO;
+        panel.prompt = NSLocalizedString(@"Save Here", @"output folder picker button");
+        panel.message = NSLocalizedString(@"Choose where to save the optimized images. Originals won't be changed.", @"output folder picker");
+        NSString *recent = [[defs arrayForKey:IOOutputRecentFoldersKey] firstObject];
+        if (recent) {
+            panel.directoryURL = [NSURL fileURLWithPath:recent isDirectory:YES];
+        } else if (firstPath) {
+            panel.directoryURL = [firstPath URLByDeletingLastPathComponent];
+        }
+        [NSApp activateIgnoringOtherApps:YES];
+        if ([panel runModal] == NSModalResponseOK && panel.URL) {
+            chosen = panel.URL;
+            [OutputSettings rememberFolder:chosen inDefaults:defs];
+        }
+    };
+    if ([NSThread isMainThread]) {
+        ask();
+    } else {
+        dispatch_sync(dispatch_get_main_queue(), ask);
+    }
+    return chosen;
+}
+
+/// Adds files the user dropped or opened, working out each one's output
+/// location: dropped folders become the root whose subfolders are mirrored.
+- (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)filesOnly folderOverride:(NSURL *)folder {
+    return [self addURLs:paths filesOnly:filesOnly batch:[OutputBatch batchWithRoot:nil folder:folder]];
+}
+
+/** filesOnly indicates that paths do not contain any directories or symlinks */
+- (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)filesOnly batch:(OutputBatch *)batch {
     if (!isEnabled || !paths) {
         return NO;
     }
@@ -280,6 +348,20 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
     }
 
     NSMutableArray<JobProxy *> *toAdd = [NSMutableArray arrayWithCapacity:[paths count]];
+
+    NSURL *folderOverride = batch.folderOverride;
+    if (!batch) {
+        // A new batch from the user. With "Ask each time" selected, ask once
+        // for the whole batch (unless running hidden from the command line).
+        OutputSettings *settings = [OutputSettings settingsFromDefaults:[NSUserDefaults standardUserDefaults]];
+        if (settings.mode == IOOutputModeFolder && settings.folderLocation == IOOutputFolderLocationAsk && !quitWhenDone) {
+            folderOverride = [self askForOutputFolderNear:paths.firstObject];
+            if (!folderOverride) {
+                return NO; // cancelled
+            }
+        }
+    }
+    OutputBatch *fileBatch = (batch && batch.sourceRoot) ? batch : [OutputBatch batchWithRoot:nil folder:folderOverride];
 
     BOOL allOK = YES;
     NSFileManager *fm = filesOnly ? nil : [NSFileManager defaultManager];
@@ -303,18 +385,21 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
         if (!isDir) {
             JobProxy *old = [self findFileByPath:path];
             if (old) {
+                old.job.batch = fileBatch;
                 if (![old isBusy]) {
                     [jobQueue addJob:old.job];
                 }
             } else {
                 [seenPathHashes addObject:path]; // used by findFileByPath
                 Job *f = [[Job alloc] initWithFilePath:path resultsDatabase:db];
+                f.batch = fileBatch;
                 JobProxy *jobProxy = [[JobProxy alloc] initWithJob:f];
                 [toAdd addObject:jobProxy];
                 [jobQueue addJob:f];
             }
         } else {
-            DirScanner *w = [[DirScanner alloc] initWithPath:path filesController:self extensions:[self extensions]];
+            OutputBatch *dirBatch = [OutputBatch batchWithRoot:path folder:folderOverride];
+            DirScanner *w = [[DirScanner alloc] initWithPath:path filesController:self extensions:[self extensions] batch:dirBatch];
             [jobQueue addDirScanner:w];
         }
     }

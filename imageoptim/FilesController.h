@@ -6,7 +6,7 @@
 
 @import Cocoa;
 
-@class File, ResultsDb, JobProxy;
+@class File, ResultsDb, JobProxy, OutputBatch;
 extern NSString *const kJobQueueFinished;
 
 @interface FilesController : NSArrayController<NSTableViewDelegate, NSTableViewDataSource>
@@ -18,6 +18,11 @@ extern NSString *const kJobQueueFinished;
 - (BOOL)addURLs:(NSArray<NSURL *> *)paths;
 - (BOOL)addPaths:(NSArray<NSString *> *)paths;
 - (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)t;
+/// `batch` says where outputs go; nil means "work it out from the preferences".
+- (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)t batch:(OutputBatch *)batch;
+/// Adds dropped/opened files. `askForFolder` shows a folder picker for this
+/// batch only (⌥-drop), whatever the preferences say.
+- (void)addURLsInBackground:(NSArray<NSURL *> *)paths askForFolder:(BOOL)askForFolder;
 
 - (void)moveObjectsInArrangedObjectsFromIndexes:(NSIndexSet *)indexSet
                                         toIndex:(NSUInteger)insertIndex;
