@@ -7,10 +7,12 @@
 @import Cocoa;
 #import "CommandWorker.h"
 
+@class IOMetadataPolicy;
+
 @interface WebpWorker : CommandWorker {
     NSInteger effort;
-    BOOL strip;
+    NSString *metadata;
 }
 
-- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip file:(Job *)aFile;
+- (instancetype)initWithLevel:(NSInteger)level policy:(IOMetadataPolicy *)policy file:(Job *)aFile;
 @end

@@ -17,21 +17,29 @@
 #import "WebpWorker.h"
 #import "../Job.h"
 #import "../TempFile.h"
+#import "../MetadataFilter.h"
 
 @implementation WebpWorker
 
-- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip file:(Job *)aJob {
+- (instancetype)initWithLevel:(NSInteger)level policy:(IOMetadataPolicy *)policy file:(Job *)aJob {
     if (self = [super initWithFile:aJob]) {
         // cwebp's -z goes 0..9. The default it was probably written with is 6,
         // so anything below that would be pointless.
         effort = MAX(7, MIN(level + 5, 9));
-        strip = aStrip;
+        // cwebp can only keep or drop Exif/XMP wholesale, so they're kept
+        // only when nothing in them would have to be removed.
+        BOOL keepAll = policy.keepCopyright && policy.keepCamera && policy.keepLocation;
+        if (keepAll) {
+            metadata = policy.keepColorProfile ? @"all" : @"exif,xmp";
+        } else {
+            metadata = policy.keepColorProfile ? @"icc" : @"none";
+        }
     }
     return self;
 }
 
 - (NSInteger)settingsIdentifier {
-    return effort * 2 + strip;
+    return effort * 8 + [@[@"none", @"icc", @"exif,xmp", @"all"] indexOfObject:metadata];
 }
 
 - (BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
@@ -47,7 +55,7 @@
                        // sense this tool promises.
                        @"-exact",
                        @"-z", [NSString stringWithFormat:@"%d", (int)effort],
-                       @"-metadata", strip ? @"none" : @"all",
+                       @"-metadata", metadata,
                        @"-o", temp.path,
                        @"--", file.path ];
 

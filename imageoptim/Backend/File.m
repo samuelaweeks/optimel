@@ -7,6 +7,7 @@
 //
 
 #import "File.h"
+#import "MetadataFilter.h"
 #import "TempFile.h"
 #import "../log.h"
 #import <assert.h>
@@ -143,6 +144,7 @@ static BOOL IsLosslessWebP(NSData *fileData) {
 
     if (0 == memcmp(fileHeaderBytes, pngheader, sizeof(pngheader))) {
         type = FILETYPE_PNG;
+        animated = IOPNGIsAnimated(fileData);
     } else if (0 == memcmp(fileHeaderBytes, jpegheader, sizeof(jpegheader))) {
         type = FILETYPE_JPEG;
     } else if (0 == memcmp(fileHeaderBytes, gifheader, sizeof(gifheader))) {

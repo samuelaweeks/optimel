@@ -11,12 +11,11 @@
 @implementation JpegtranWorker
 
 - (NSInteger)settingsIdentifier {
-    return strip;
+    return 1;
 }
 
 - (instancetype)initWithDefaults:(NSUserDefaults *)defaults file:(Job *)aFile {
     if (self = [super initWithFile:aFile]) {
-        strip = [defaults boolForKey:@"JpegTranStripAll"];
     }
     return self;
 }
@@ -30,7 +29,8 @@
 
     [args insertObject:@"-optimize" atIndex:0];
     [args insertObject:@"-copy" atIndex:0];
-    [args insertObject:strip ? @"none" : @"all" atIndex:1];
+    // MetadataWorker puts back the metadata the user chose to keep.
+    [args insertObject:@"none" atIndex:1];
 
     if (![self taskForKey:@"JpegTran" bundleName:@"jpegtran" arguments:args]) {
         return NO;

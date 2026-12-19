@@ -24,8 +24,6 @@
 	<real>4</real>
 	<key>JpegOptimEnabled</key>
 	<true/>
-	<key>JpegTranStripAll</key>
-	<true/>
 	<key>JpegTranEnabled</key>
 	<true/>
 	<key>OptiPngEnabled</key>
@@ -34,8 +32,14 @@
 	<false/>
 	<key>OxiPngZopfliEnabled</key>
 	<true/>
-	<key>PngOutRemoveChunks</key>
+	<key>MetadataKeepColorProfile</key>
 	<true/>
+	<key>MetadataKeepCopyright</key>
+	<true/>
+	<key>MetadataKeepCamera</key>
+	<false/>
+	<key>MetadataKeepLocation</key>
+	<false/>
 	<key>WebPEnabled</key>
 	<true/>
 	<key>GifsicleEnabled</key>
