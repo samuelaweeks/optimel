@@ -266,6 +266,6 @@
 - (void)openInFinder:(id)sender {
     NSArray *files = [self clickedRowSelection];
     if (!files) return; // double-click on header
-    [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:[files valueForKey:@"filePath"]];
+    [[NSWorkspace sharedWorkspace] activateFileViewerSelectingURLs:[files valueForKey:@"resultURL"]];
 }
 @end

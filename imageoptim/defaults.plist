@@ -2,6 +2,16 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>OutputMode</key>
+	<string>folder</string>
+	<key>OutputFolderLocation</key>
+	<string>subfolder</string>
+	<key>OutputSubfolderName</key>
+	<string>Optimized</string>
+	<key>OutputSuffix</key>
+	<string></string>
+	<key>CopyUnoptimizedToOutput</key>
+	<true/>
 	<key>LossyEnabled</key>
 	<false/>
 	<key>JpegOptimMaxQuality</key>

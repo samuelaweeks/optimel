@@ -7,7 +7,7 @@
 @import Cocoa;
 #import "Workers/Worker.h"
 
-@class ResultsDb, File, TempFile;
+@class ResultsDb, File, TempFile, OutputBatch, OutputSettings;
 
 NS_ASSUME_NONNULL_BEGIN
 @interface Job : NSObject {
@@ -53,6 +53,19 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)updateStatusOfWorker:(nullable Worker *)currentWorker running:(BOOL)started;
 
 - (void)setFilePath:(NSURL *)s;
+
+/// Where this file's output should go (which dropped folder it came from,
+/// and any folder chosen for its batch). Set before enqueueing.
+@property (strong, nullable) OutputBatch *batch;
+/// The output preferences in effect for the current/last run.
+@property (readonly, nullable) OutputSettings *outputSettings;
+/// The file the last successful run wrote. In "replace" mode this is the
+/// original's path; otherwise a separate file, and the original is untouched.
+@property (readonly, nullable) NSURL *outputPath;
+/// In "replace" mode, delete the replaced original instead of moving it to
+/// the Trash. For callers that work on their own private copy (the share
+/// extension), never for the user's files.
+@property (assign) BOOL discardsReplacedOriginal;
 
 @property (readonly, nullable) File *initialInput, *unoptimizedInput, *wipInput, *savedOutput, *revertFile;
 @property (readonly, copy) NSString *fileName;

@@ -7,16 +7,18 @@
 #import "DirScanner.h"
 #import "../FilesController.h"
 #import "../log.h"
+#import "OutputLocation.h"
 
 @implementation DirScanner
 
 @synthesize path;
 
-- (instancetype)initWithPath:(NSURL *)aPath filesController:(FilesController *)q extensions:(NSArray *)theExtensions {
+- (instancetype)initWithPath:(NSURL *)aPath filesController:(FilesController *)q extensions:(NSArray *)theExtensions batch:(OutputBatch *)aBatch {
     if (self = [super init]) {
         self.path = aPath;
         filesController = q;
         extensions = theExtensions;
+        batch = aBatch;
     }
     return self;
 }
@@ -27,24 +29,35 @@
     NSMutableArray *buffer = [NSMutableArray arrayWithCapacity:buffer_capacity];
 
     @try {
-        for (NSURL *newPath in [[NSFileManager defaultManager] enumeratorAtURL:path
-                                                    includingPropertiesForKeys:@[]
-                                                                       options:0
-                                                                  errorHandler:nil]) {
-            if ([extensions containsObject:[newPath pathExtension]]) {
+        OutputSettings *output = [OutputSettings settingsFromDefaults:[NSUserDefaults standardUserDefaults]];
+        NSDirectoryEnumerator *enumerator = [[NSFileManager defaultManager] enumeratorAtURL:path
+                                                                 includingPropertiesForKeys:@[NSURLIsDirectoryKey]
+                                                                                    options:NSDirectoryEnumerationSkipsHiddenFiles
+                                                                               errorHandler:nil];
+        for (NSURL *newPath in enumerator) {
+            NSNumber *isDir = nil;
+            [newPath getResourceValue:&isDir forKey:NSURLIsDirectoryKey error:nil];
+            if (isDir.boolValue) {
+                // Never descend into Optimel's own output folders.
+                if ([output isOutputDirectory:newPath batch:batch]) {
+                    [enumerator skipDescendants];
+                }
+                continue;
+            }
+            if ([extensions containsObject:[newPath pathExtension]] && !IOIsOptimelOutput(newPath)) {
                 [buffer addObject:newPath];
                 if ([buffer count] >= buffer_size) {
                     // assuming that previous buffer flushes created some work to do
                     // buffer size can be increased to lower overhead
                     buffer_size = MIN(buffer_capacity, buffer_size * 4);
-                    [filesController addURLs:buffer filesOnly:YES];
+                    [filesController addURLs:buffer filesOnly:YES batch:batch];
                     [buffer removeAllObjects];
                 }
             }
         }
 
         if ([buffer count]) {
-            [filesController addURLs:buffer filesOnly:YES];
+            [filesController addURLs:buffer filesOnly:YES batch:batch];
         }
     }
     @catch (NSException *ex) {

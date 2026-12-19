@@ -92,6 +92,14 @@
     return [job filePath];
 }
 
+- (NSURL *)resultURL {
+    NSURL *output = [job outputPath];
+    if (output && [[NSFileManager defaultManager] fileExistsAtPath:output.path]) {
+        return output;
+    }
+    return [job filePath];
+}
+
 - (NSString *)fileName {
     return [job fileName];
 }

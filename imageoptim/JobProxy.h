@@ -25,6 +25,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, nonatomic) BOOL canRevert, isDone, isFailed, isBusy, isStoppable, isOptimized;
 @property (readonly, nonatomic) NSString *fileName;
 @property (readonly, nonatomic) NSURL *filePath;
+/// The optimized copy if one exists on disk, otherwise the original. This is
+/// what "Show in Finder" and dragging out of the list act on.
+@property (readonly, nonatomic) NSURL *resultURL;
 @property (readonly, nonatomic, nullable) NSString *statusText, *bestToolName;
 @property (readonly, nonatomic) NSString *displayName;
 @property (readonly, nonatomic) NSString *statusImageName;

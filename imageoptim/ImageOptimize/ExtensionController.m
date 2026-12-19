@@ -66,8 +66,13 @@
 
                               dispatch_async(dispatch_get_global_queue(0, 0), ^{
                                   Job *f = [[Job alloc] initWithFilePath:tmpFilePathCopy resultsDatabase:nil];
+                                  f.discardsReplacedOriginal = YES;
                                   self.currentFile = f;
                                   NSUserDefaults *defaults = IOSharedPrefs();
+                                  // The extension edits the image in place for the host app
+                                  // (which keeps the original), so it always replaces its
+                                  // temporary copy rather than writing an Optimized folder.
+                                  [defaults setObject:@"replace" forKey:@"OutputMode"];
                                   [defaults registerDefaults:@{
                                       @"AdvPngEnabled" : @(YES),
                                       @"AdvPngLevel" : @(4),
