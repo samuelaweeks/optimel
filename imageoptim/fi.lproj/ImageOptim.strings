@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "Palvelut";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Kätke ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Kätke Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Lopeta ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Lopeta Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Kätke muut";
@@ -52,8 +52,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Tila";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Tietoja: ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Tietoja: Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Asetukset…";
@@ -115,11 +115,11 @@
 /* Menu Item "Help" */
 "504.title" = "Ohje";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim-ohje";
+/* Menu Item "Optimel Help" */
+"506.title" = "Optimel-ohje";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Tietoja: ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Tietoja: Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimoi uudelleen";
@@ -154,8 +154,8 @@
 /* Class = "DragDropImageView Tooltip "Drop images here" */
 "712.ibExternalAccessibilityDescription" = "Pudota kuvat tähän";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "ImageOptim-sivusto";
+/* Menu Item "Optimel Website" */
+"733.title" = "Optimel-sivusto";
 
 /* Menu Item "View Source" */
 "735.title" = "Näytä lähdekoodi";

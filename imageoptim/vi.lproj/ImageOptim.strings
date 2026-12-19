@@ -4,7 +4,7 @@
 /* Menu Item "Window" */
 "19.title" = "Cửa sổ";
 
-/* Class = "NSWindow"; title = "ImageOptim"; ObjectID = "21"; */
+/* Class = "NSWindow"; title = "Optimel"; ObjectID = "21"; */
 "21.title" = "Tùy chỉnh hình ảnh";
 
 /* Menu Item "Minimize" */
@@ -22,10 +22,10 @@
 /* Menu Item "Services" */
 "131.title" = "Dịch vụ";
 
-/* Menu Item "Hide ImageOptim" */
+/* Menu Item "Hide Optimel" */
 "134.title" = "Ẩn chương trình";
 
-/* Menu Item "Quit ImageOptim" */
+/* Menu Item "Quit Optimel" */
 "136.title" = "Thoát chương trình";
 
 /* Menu Item "Hide Others" */
@@ -58,7 +58,7 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Trạng thái";
 
-/* Menu Item "About ImageOptim" */
+/* Menu Item "About Optimel" */
 "361.title" = "Dịch bởi Phan An";
 
 /* Menu Item "Preferences…" */
@@ -118,10 +118,10 @@
 /* Menu Item "Help" */
 "504.title" = "Trợ giúp";
 
-/* Menu Item "ImageOptim Help" */
+/* Menu Item "Optimel Help" */
 "506.title" = "Trợ giúp chương trình";
 
-/* Window Title "About ImageOptim" */
+/* Window Title "About Optimel" */
 "526.title" = "Dịch bởi Phan Anh";
 
 /* Menu Item "Optimize Again" */
@@ -169,7 +169,7 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Đã thực hiện xong thao tác tùy chỉnh";
 
-/* Menu Item "ImageOptim Website" */
+/* Menu Item "Optimel Website" */
 "733.title" = "Trang web của chương trình";
 
 /* Menu Item "View Source" */

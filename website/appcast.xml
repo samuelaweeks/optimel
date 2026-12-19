@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Optimel</title>
+    <link>https://optimel.netlify.app/appcast.xml</link>
+    <description>Optimel updates</description>
+    <language>en</language>
+    <!-- Releases are added here, signed with Sparkle's sign_update. -->
+  </channel>
+</rss>

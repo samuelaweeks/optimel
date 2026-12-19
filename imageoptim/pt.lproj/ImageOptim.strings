@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "Serviços";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Ocultar o ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Ocultar o Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Sair do ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Sair do Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Ocultar outras aplicações";
@@ -40,8 +40,8 @@
 /* Table Column Title (MUST BE SHORT) "Savings" */
 "243.headerCell.title" = "Redução";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Acerca do ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Acerca do Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Preferências…";
@@ -103,11 +103,11 @@
 /* Menu Item "Help" */
 "504.title" = "Ajuda";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Ajuda do ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Ajuda do Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Acerca do ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Acerca do Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizar novamente";

@@ -34,7 +34,7 @@ static const char *kIMPreviewPanelContext = "preview";
 
     // Use lighter defaults on slower machines
     if (maxTasks <= 4) {
-        defs[@"PngOutEnabled"] = @(NO);
+        defs[@"OxiPngZopfliEnabled"] = @(NO);
         if (maxTasks <= 2) {
             defs[@"PngCrush2Enabled"] = @(NO);
         }
@@ -180,13 +180,13 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
                                                      [percFormatter stringFromNumber:@(maxOptimizedFraction)]];
                     selectable = YES;
                 }
-            } else if ([defs boolForKey:@"GuetzliEnabled"]) {
-                str = @"Warning: Guetzli tool enabled. Optimizations may take a very long time.";
             } else if ([defs boolForKey:@"LossyEnabled"]) {
                 NSMutableArray *arr = [NSMutableArray new];
                 appendFormatNameIfLossyEnabled(defs, @"JPEG", @"JpegOptimMaxQuality", arr);
                 appendFormatNameIfLossyEnabled(defs, @"PNG", @"PngMinQuality", arr);
                 appendFormatNameIfLossyEnabled(defs, @"GIF", @"GifQuality", arr);
+                appendFormatNameIfLossyEnabled(defs, @"AVIF", @"AvifQuality", arr);
+                appendFormatNameIfLossyEnabled(defs, @"JPEG XL", @"JxlQuality", arr);
                 if ([arr count]) {
                     str = [NSString stringWithFormat:@"%@ (%@)",
                                                      NSLocalizedString(@"Lossy minification enabled", @"status bar"),
@@ -362,11 +362,11 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
 }
 
 - (IBAction)openHomepage:(id)sender {
-    [self openURL:@"https://imageoptim.com"];
+    [self openURL:@"https://optimel.netlify.app"];
 }
 
 - (IBAction)viewSource:(id)sender {
-    [self openURL:@"https://imageoptim.com/source"];
+    [self openURL:@"https://github.com/samuelaweeks/optimel"];
 }
 
 - (IBAction)openDonationPage:(id)sender {

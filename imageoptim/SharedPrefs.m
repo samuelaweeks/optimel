@@ -2,7 +2,7 @@
 #import "SharedPrefs.h"
 
 NSUserDefaults *IOSharedPrefs(void) {
-    return [[NSUserDefaults alloc] initWithSuiteName:@"59KZTZA4XR.net.pornel.ImageOptim"];
+    return [[NSUserDefaults alloc] initWithSuiteName:@"82RHDZC5H3.com.samuelaweeks.optimel"];
 }
 
 static void copyToDefs(const NSArray *__nonnull keys, const NSUserDefaults *__nonnull defs, NSUserDefaults *__nonnull shared) {
@@ -22,9 +22,10 @@ void IOSharedPrefsCopy(NSUserDefaults *__nonnull defs) {
         @"AdvPngEnabled", @"AdvPngLevel", @"GifsicleEnabled",
         @"JpegOptimEnabled", @"JpegTranEnabled", @"JpegTranStripAll",
         @"OptiPngEnabled",
-        @"PngCrush2Enabled", @"PngOutEnabled",
-        @"PngOutRemoveChunks", @"ZopfliEnabled",
-        @"PngMinQuality", @"JpegOptimMaxQuality", @"GifQuality",
+        @"PngCrush2Enabled", @"OxiPngZopfliEnabled",
+        @"PngOutRemoveChunks",
+        @"AvifEnabled", @"JxlEnabled",
+        @"PngMinQuality", @"JpegOptimMaxQuality", @"GifQuality", @"AvifQuality", @"JxlQuality",
     ];
 
     NSUserDefaults *shared = IOSharedPrefs();

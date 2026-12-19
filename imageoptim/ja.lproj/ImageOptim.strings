@@ -4,7 +4,7 @@
 /* Menu Item "Window" */
 "19.title" = "ウインドウ";
 
-/* Class = "NSWindow"; title = "ImageOptim"; ObjectID = "21"; */
+/* Class = "NSWindow"; title = "Optimel"; ObjectID = "21"; */
 "21.title" = "イメージオプティム";
 
 /* Menu Item "Minimize" */
@@ -16,7 +16,7 @@
 /* Class = "NSMenu"; title = "MainMenu"; ObjectID = "29"; */
 "29.title" = "メインメニュー";
 
-/* Class = "NSMenuItem"; title = "ImageOptim"; ObjectID = "56"; */
+/* Class = "NSMenuItem"; title = "Optimel"; ObjectID = "56"; */
 "56.title" = "イメージオプティム";
 
 /* Class = "NSMenu"; title = "MainMenu"; ObjectID = "57"; */
@@ -28,10 +28,10 @@
 /* Menu Item "Services" */
 "131.title" = "サービス";
 
-/* Menu Item "Hide ImageOptim" */
+/* Menu Item "Hide Optimel" */
 "134.title" = "イメージオプティムを隠す";
 
-/* Menu Item "Quit ImageOptim" */
+/* Menu Item "Quit Optimel" */
 "136.title" = "イメージオプティムを終了";
 
 /* Menu Item "Hide Others" */
@@ -64,7 +64,7 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "ステータス";
 
-/* Menu Item "About ImageOptim" */
+/* Menu Item "About Optimel" */
 "361.title" = "イメージオプティムについて";
 
 /* Menu Item "Preferences…" */
@@ -127,10 +127,10 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "ヘルプ";
 
-/* Menu Item "ImageOptim Help" */
+/* Menu Item "Optimel Help" */
 "506.title" = "イメージオプティム ヘルプ";
 
-/* Window Title "About ImageOptim" */
+/* Window Title "About Optimel" */
 "526.title" = "イメージオプティムについて";
 
 /* Menu Item "Optimize Again" */
@@ -175,7 +175,7 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "最適化完了";
 
-/* Menu Item "ImageOptim Website" */
+/* Menu Item "Optimel Website" */
 "733.title" = "イメージオプティム ウェブサイト";
 
 /* Menu Item "View Source" */

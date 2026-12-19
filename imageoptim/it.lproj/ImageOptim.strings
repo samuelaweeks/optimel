@@ -16,11 +16,11 @@
 /* Menu Item "Services" */
 "131.title" = "Servizi";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Nascondi ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Nascondi Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Esci da ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Esci da Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Nascondi altre";
@@ -40,8 +40,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Stato";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Informazioni su ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Informazioni su Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Preferenze…";
@@ -94,11 +94,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "Aiuto";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Aiuto di ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Aiuto di Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Informazioni di ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Informazioni di Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Ottimizza ancora";
@@ -145,8 +145,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Calibra Ottimizzazione";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "Sito di ImageOptim ";
+/* Menu Item "Optimel Website" */
+"733.title" = "Sito di Optimel ";
 
 /* Menu Item "View Source" */
 "735.title" = "Mostra sorgente";

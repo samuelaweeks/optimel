@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimel — image optimizer for Mac</title>
+<meta name="description" content="Optimel makes images smaller without touching your originals. A Mac app for designers, photographers and illustrators.">
+<style>
+  :root {
+    --bg: #f6f5f2; --fg: #1b1b1a; --muted: #6b6a66; --line: #e2e0da; --accent: #2f6b4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141413; --fg: #ecebe6; --muted: #9b9a94; --line: #2b2a27; --accent: #7fc4a0; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 14vh 20px 64px; }
+  h1 { font-size: clamp(40px, 8vw, 64px); letter-spacing: -0.03em; line-height: 1; margin: 0 0 20px; font-weight: 700; }
+  .lede { font-size: 21px; color: var(--muted); margin: 0 0 40px; max-width: 32em; }
+  ul { list-style: none; padding: 0; margin: 0 0 48px; border-top: 1px solid var(--line); }
+  li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  li strong { display: block; }
+  li span { color: var(--muted); }
+  .status { display: inline-block; font-size: 14px; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px; margin-bottom: 28px; }
+  footer { color: var(--muted); font-size: 14px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <span class="status">In development</span>
+  <h1>Optimel</h1>
+  <p class="lede">Smaller images, with your originals left alone. A Mac image optimizer built for designers, photographers and illustrators.</p>
+  <ul>
+    <li><strong>Non-destructive by default</strong><span>Optimized copies go into an “Optimized” folder next to your originals.</span></li>
+    <li><strong>Modern codecs</strong><span>Jpegli for JPEG, plus AVIF, JPEG XL, WebP, PNG, GIF and SVG.</span></li>
+    <li><strong>Native on Apple Silicon</strong><span>Every bundled tool is built for arm64 and Intel.</span></li>
+  </ul>
+  <footer>
+    Free and open source (GPL). Based on <a href="https://github.com/ImageOptim/ImageOptim">ImageOptim</a> by Kornel Lesiński and contributors.
+  </footer>
+</main>
+</body>
+</html>

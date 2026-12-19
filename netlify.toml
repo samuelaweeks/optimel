@@ -1,0 +1,13 @@
+# Netlify serves the Optimel website and the Sparkle update feed
+# (https://optimel.netlify.app/appcast.xml). The Mac app itself is built
+# with Xcode, not on Netlify.
+[build]
+  base = "website"
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/appcast.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=utf-8"
+    Cache-Control = "public, max-age=300"

@@ -1,38 +1,74 @@
 //
-//  AdvCompWorker.m
+//  OxiPngWorker.m
 //
 //  Created by porneL on 30.wrz.07.
 //
 
 #import "OxiPngWorker.h"
 #import "../Job.h"
+#import "../File.h"
 #import "../TempFile.h"
 
 @implementation OxiPngWorker
 
-- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip file:(Job *)aJob {
+- (instancetype)initWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
     if (self = [super initWithFile:aJob]) {
         optlevel = MAX(2, MIN(level, 6));
         strip = aStrip;
+        alpha = anAlpha;
+        zopfli = NO;
     }
     return self;
 }
 
-
--(NSInteger)settingsIdentifier {
-    return 2*(optlevel*2 + strip);
+- (instancetype)initZopfliWithLevel:(NSInteger)level stripMetadata:(BOOL)aStrip optimizeAlpha:(BOOL)anAlpha file:(Job *)aJob {
+    if (self = [self initWithLevel:level stripMetadata:aStrip optimizeAlpha:anAlpha file:aJob]) {
+        zopfli = YES;
+        // Effort scales with the "Optimization level" setting. Zopfli is
+        // exhaustive, so large files get fewer iterations to keep batches sane.
+        zopfliIterations = level >= 6 ? 60 : (level >= 5 ? 30 : 15);
+        if ([aJob.wipInput isLarge]) {
+            zopfliIterations = MAX(5, zopfliIterations / 3);
+        }
+        timelimit = [self timelimitForLevel:level];
+    }
+    return self;
 }
 
--(BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
+- (NSInteger)settingsIdentifier {
+    return (((optlevel * 2 + strip) * 2 + alpha) * 2 + zopfli) * 256 + (zopfli ? zopfliIterations : 0);
+}
 
-    NSMutableArray *args = [NSMutableArray arrayWithObjects: [NSString stringWithFormat:@"-o%d",(int)(optlevel ? optlevel : 6)],
-                            @"-i0", @"-a",
-                            @"--out",temp.path,@"--",file.path,nil];
-    if (strip) {
-        [args insertObject:@"--strip=safe" atIndex:0];
+- (BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
+    NSMutableArray *args = [NSMutableArray new];
+
+    if (zopfli) {
+        // Recommended by OxiPNG for Zopfli: max reductions, fast filter
+        // evaluation, Zopfli for the final compression trials.
+        [args addObjectsFromArray:@[ @"-o", @"max", @"--fast", @"--zopfli",
+                                     @"--zi", [NSString stringWithFormat:@"%d", (int)zopfliIterations],
+                                     @"--timeout", [NSString stringWithFormat:@"%d", (int)timelimit] ]];
+    } else {
+        [args addObjectsFromArray:@[ @"-o", [NSString stringWithFormat:@"%d", (int)optlevel] ]];
     }
 
-    if (![self taskForKey:@"OptiPng" bundleName:@"oxipng" arguments:args]) {
+    [args addObjectsFromArray:@[ @"--interlace", @"off" ]];
+
+    // Rewriting the colour of fully transparent pixels is technically lossy:
+    // it destroys data in sprite sheets, texture atlases and masks. Only do it
+    // when the user has opted into lossy minification.
+    if (alpha) {
+        [args addObject:@"--alpha"];
+    }
+
+    if (strip) {
+        // Keeps chunks that affect appearance (iCCP, sRGB, gAMA, cHRM, …)
+        [args addObjectsFromArray:@[ @"--strip", @"safe" ]];
+    }
+
+    [args addObjectsFromArray:@[ @"--out", temp.path, @"--", file.path ]];
+
+    if (![self taskForKey:@"OxiPNG" bundleName:@"oxipng" arguments:args]) {
         return NO;
     }
 
@@ -48,7 +84,7 @@
 
     if (!ok) return NO;
 
-    return [job setFileOptimized:[file tempCopyOfPath:temp] toolName:@"OxiPNG"];
+    return [job setFileOptimized:[file tempCopyOfPath:temp] toolName:zopfli ? @"OxiPNG Zopfli" : @"OxiPNG"];
 }
 
 @end

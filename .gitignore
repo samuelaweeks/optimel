@@ -87,6 +87,12 @@ libpng/*-optipng.diff
 libpng/*.3
 libpng/*.c
 libpng/*.in
+libpng/arm
+libpng/intel
+libpng/loongarch
+libpng/mips
+libpng/powerpc
+libpng/riscv
 libpng/*.jpg
 libpng/*.m4
 libpng/*.png
@@ -113,7 +119,11 @@ libpng/mkinstalldirs
 libpng/png.5
 libpng/png.h
 libpng/pngconf.h
+libpng/pngdebug.h
+libpng/pnginfo.h
+libpng/pnglibconf.h
 libpng/pngpriv.h
+libpng/pngstruct.h
 libpng/pngusr.h
 libpng/projects
 libpng/README
@@ -162,3 +172,36 @@ svgo/build/
 svgo/node_modules/
 pngcrush/tmp/
 pngcrush/LICENSE
+
+# Corpus downloaded by tests/codec-corpus.sh
+tests/corpus-cache/
+
+# Shared scheme for the test action. User schemes stay ignored above;
+# this one has to be tracked or `xcodebuild test` has nothing to run.
+!imageoptim/ImageOptim.xcodeproj/xcshareddata/xcschemes/BackendTests.xcscheme
+!imageoptim/ImageOptim.xcodeproj/xcshareddata/xcschemes/ImageOptim.xcscheme
+libwebp/build
+libwebp/CompilationCache.noindex
+libwebp/DerivedData
+libwebp/COPYING
+libwebp/examples
+libwebp/imageio
+libwebp/sharpyuv
+libwebp/src
+
+# Local Netlify folder
+.netlify
+
+# Xcode per-version build caches
+/*/[0-9][0-9].[0-9]*-*/
+
+# advancecomp 2.6 sources unpacked by advpng/Makefile
+advpng/.version
+advpng/autover.sh
+advpng/compile
+advpng/libdeflate/
+advpng/zopfli/
+
+# Local build output from scripts/build.sh
+/DerivedData/
+zlib/test/

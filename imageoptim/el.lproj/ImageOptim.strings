@@ -19,10 +19,10 @@
 /* Menu Item "Services" */
 "131.title" = "Υπηρεσίες";
 
-/* Menu Item "Hide ImageOptim" */
+/* Menu Item "Hide Optimel" */
 "134.title" = "Απόκρυψη ";
 
-/* Menu Item "Quit ImageOptim" */
+/* Menu Item "Quit Optimel" */
 "136.title" = "Έξοδος ";
 
 /* Menu Item "Hide Others" */
@@ -55,8 +55,8 @@
 /* TextField Tooltip "Status" */
 "294.ibExternalAccessibilityDescription" = "Κατάσταση";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Περί ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Περί Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Προτιμήσεις...";
@@ -115,11 +115,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "Βοήθεια";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Βοήθεια ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Βοήθεια Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Περί ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Περί Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Βελτιστοποίηση ξανά";
@@ -163,7 +163,7 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Βελτιστοποιήθηκε";
 
-/* Menu Item "ImageOptim Website" */
+/* Menu Item "Optimel Website" */
 "733.title" = "Ιστοτόπος ";
 
 /* Menu Item "View Source" */

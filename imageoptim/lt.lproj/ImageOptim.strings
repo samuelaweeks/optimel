@@ -19,11 +19,11 @@
 /* Menu Item "Services" */
 "131.title" = "Tarnybos";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Slėpti ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Slėpti Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Išeiti iš ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Išeiti iš Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Slėpti kitus";
@@ -49,8 +49,8 @@
 /* Table Column Title (MUST BE SHORT) "Savings" */
 "243.headerCell.title" = "Sąntaupos";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Apie ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Apie Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Nustatymai...";
@@ -109,11 +109,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "Pagalba";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim Pagalba";
+/* Menu Item "Optimel Help" */
+"506.title" = "Optimel Pagalba";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Apie ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Apie Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizuoti vėl";
@@ -157,8 +157,8 @@
 /* Menu Item "Optimize Optimized" */
 "725.title" = "Optimizuoti optimizuotus";
 
-/* Menu Item "ImageOptim Website" */
-"733.title" = "ImageOptim puslapis";
+/* Menu Item "Optimel Website" */
+"733.title" = "Optimel puslapis";
 
 /* Menu Item "View Source" */
 "735.title" = "Peržiurėti išeities kodą";

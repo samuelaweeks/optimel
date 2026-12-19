@@ -15,12 +15,19 @@ enum IOFileType {
     FILETYPE_JPEG,
     FILETYPE_GIF,
     FILETYPE_SVG,
+    FILETYPE_AVIF,
+    FILETYPE_JXL,
+    // Only losslessly-compressed WebP. Lossy WebP can't be recompressed
+    // without further quality loss, and there is only one WebP encoder,
+    // so such files are not accepted at all.
+    FILETYPE_WEBP_LOSSLESS,
 };
 
 NS_ASSUME_NONNULL_BEGIN
 @interface File : NSObject {
 @public
     enum IOFileType fileType;
+    BOOL isAnimated;
 }
 
 - (nullable instancetype)initWithData:(NSData *)fileData fromPath:(NSURL *)path;

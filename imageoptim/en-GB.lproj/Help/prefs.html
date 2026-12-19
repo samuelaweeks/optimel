@@ -30,8 +30,8 @@
       </dd>
     </dl>
 <h2>Tools</h2>
-    <p data-role="slow-tools">Zopfli and PNGOUT are very good PNG compressors, but are very slow. Disable them if you need to optimise PNG files quickly (leave only AdvPNG for fastest, but still good compression).</p>
-    <p data-role="dirty-alpha-tools">Zopfli and OxiPNG will clean RGB values of transparent pixels (known as “dirty alpha”). Disable these two tools if you're optimising special files that use alpha channel for something else than transparency (e.g. heightmap in game data files).</p>
+    <p data-role="slow-tools">OxiPNG Zopfli is the strongest PNG compressor, but it is very slow. It only runs at the “Extra” optimization level and above. Disable it if you need to optimize PNG files quickly.</p>
+    <p data-role="dirty-alpha-tools">When lossy minification is enabled, OxiPNG also cleans RGB values of fully transparent pixels (known as “dirty alpha”). With lossy minification off, transparent pixels are left untouched, so files that use the alpha channel for something other than transparency (sprite sheets, height maps, masks) are safe.</p>
     <div id="jpegoptim">
       <h2><a name="jpegoptim">JPEGOptim</a></h2>
       <dl>

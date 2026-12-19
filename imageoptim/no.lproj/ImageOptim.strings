@@ -19,11 +19,11 @@
 /* Menu Item "Services" */
 "131.title" = "Tjenester";
 
-/* Menu Item "Hide ImageOptim" */
-"134.title" = "Skjul ImageOptim";
+/* Menu Item "Hide Optimel" */
+"134.title" = "Skjul Optimel";
 
-/* Menu Item "Quit ImageOptim" */
-"136.title" = "Avslutt ImageOptim";
+/* Menu Item "Quit Optimel" */
+"136.title" = "Avslutt Optimel";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Skjul andre";
@@ -49,8 +49,8 @@
 /* Table Column Title (MUST BE SHORT) "Savings" */
 "243.headerCell.title" = "Besparelser";
 
-/* Menu Item "About ImageOptim" */
-"361.title" = "Om ImageOptim";
+/* Menu Item "About Optimel" */
+"361.title" = "Om Optimel";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Valg…";
@@ -106,11 +106,11 @@
 /* Top-level Main Menu "Help" */
 "505.title" = "Hjelp";
 
-/* Menu Item "ImageOptim Help" */
-"506.title" = "Hjelp for ImageOptim";
+/* Menu Item "Optimel Help" */
+"506.title" = "Hjelp for Optimel";
 
-/* Window Title "About ImageOptim" */
-"526.title" = "Om ImageOptim";
+/* Window Title "About Optimel" */
+"526.title" = "Om Optimel";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimaliser igjen";
