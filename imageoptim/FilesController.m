@@ -353,7 +353,13 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
     if (!batch) {
         // A new batch from the user. With "Ask each time" selected, ask once
         // for the whole batch (unless running hidden from the command line).
-        OutputSettings *settings = [OutputSettings settingsFromDefaults:[NSUserDefaults standardUserDefaults]];
+        NSUserDefaults *defs = [NSUserDefaults standardUserDefaults];
+        OutputSettings *settings = [OutputSettings settingsFromDefaults:defs];
+        // Remember suffixes used from the app (not one-off command-line runs,
+        // whose options must not change the saved settings).
+        if (!quitWhenDone && !settings.replacesOriginals && settings.suffix.length) {
+            [OutputSettings rememberSuffix:settings.suffix inDefaults:defs];
+        }
         if (settings.mode == IOOutputModeFolder && settings.folderLocation == IOOutputFolderLocationAsk && !quitWhenDone) {
             folderOverride = [self askForOutputFolderNear:paths.firstObject];
             if (!folderOverride) {
@@ -404,7 +410,9 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
         }
     }
 
-    [self performSelectorOnMainThread:@selector(addJobObjects:) withObject:toAdd waitUntilDone:NO];
+    // On the main thread, add rows straight away so the list is never behind
+    // the queue (the command-line summary reads it as soon as work finishes).
+    [self performSelectorOnMainThread:@selector(addJobObjects:) withObject:toAdd waitUntilDone:[NSThread isMainThread]];
 
     return allOK;
 }
@@ -418,6 +426,43 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
         [f stop];
     }
     [self updateStoppableState];
+}
+
+- (void)stopAll {
+    for (JobProxy *f in [self content]) {
+        [f stop];
+    }
+    jobQueue.paused = NO;
+    [self updateStoppableState];
+}
+
+- (void)clearAll {
+    [self willChangeValueForKey:@"hasFiles"];
+    @synchronized(self) {
+        NSArray *all = [[self content] copy];
+        for (JobProxy *f in all) {
+            [f stop];
+        }
+        [self removeObjects:all];
+        [seenPathHashes removeAllObjects];
+    }
+    jobQueue.paused = NO;
+    [self setRow:-1];
+    [self didChangeValueForKey:@"hasFiles"];
+}
+
+- (BOOL)hasFiles {
+    return [[self content] count] > 0;
+}
+
+- (BOOL)paused {
+    return jobQueue.paused;
+}
+
+- (void)setPaused:(BOOL)paused {
+    [self willChangeValueForKey:@"paused"];
+    jobQueue.paused = paused;
+    [self didChangeValueForKey:@"paused"];
 }
 
 - (void)revert {

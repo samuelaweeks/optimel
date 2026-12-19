@@ -67,6 +67,15 @@
     [f enqueueWorkersInCPUQueue:cpuQueue fileIOQueue:fileIOQueue serialQueue:serialQueue defaults:self.defaults];
 }
 
+- (BOOL)paused {
+    return cpuQueue.suspended;
+}
+
+- (void)setPaused:(BOOL)paused {
+    cpuQueue.suspended = paused;
+    fileIOQueue.suspended = paused;
+}
+
 - (void)addDirScanner:(DirScanner *)d {
     [dirWorkerQueue addOperation:d];
 }

@@ -39,6 +39,12 @@ extern NSString *const kJobQueueFinished;
 - (void)setRow:(NSInteger)row;
 
 - (void)stopSelected;
+/// Stops every file that's being optimized or waiting.
+- (void)stopAll;
+/// Stops everything and empties the list.
+- (void)clearAll;
+@property (nonatomic) BOOL paused;
+@property (readonly) BOOL hasFiles;
 - (void)updateStoppableState;
 - (NSNumber *)queueCount;
 

@@ -29,10 +29,32 @@ Don't clone recursively. libjxl's own submodules include a large test-data repos
 
 `scripts/build.sh` signs with the `82RHDZC5H3` team by default. Override this with `DEVELOPMENT_TEAM=… scripts/build.sh`.
 
+## Command line
+
+```sh
+/Applications/Optimel.app/Contents/MacOS/Optimel [options] <files or folders>
+```
+
+It runs in the background, with no window or Dock icon. It prints one line per file and exits with status 1 if any file failed. Options apply to that run only:
+
+| Option | |
+|---|---|
+| `--output DIR` | save copies in DIR (subfolders of a dropped folder are mirrored) |
+| `--subfolder NAME` | name of the folder created next to the images (default `Optimized`) |
+| `--suffix TEXT` | add TEXT to file names, e.g. `--suffix -web` |
+| `--alongside` / `--replace` | save next to the originals / replace them (originals go to the Trash) |
+| `--lossy` / `--lossless` | turn lossy compression on or off |
+| `--quality N` | lossy quality for every format (40–100); per format: `--jpeg-quality`, `--png-quality`, `--gif-quality`, `--avif-quality`, `--jxl-quality` |
+| `--effort LEVEL` | `fast`, `normal`, `extra` (default) or `insane` |
+| `--show-window` | show the app while working |
+
+This also works from automation tools such as Hazel ("Run shell script"), without the app window appearing.
+
 ## Tests
 
 ```sh
-tests/codec-corpus.sh
+scripts/test.sh          # unit tests (output locations, format detection, end-to-end runs)
+tests/codec-corpus.sh    # every bundled codec against real sample files
 ```
 
 This runs each bundled codec against real sample files and checks that the output still decodes, that dimensions and animation frames are kept, and that corrupt input is rejected.
