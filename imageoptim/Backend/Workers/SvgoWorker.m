@@ -2,6 +2,7 @@
 #import "SvgoWorker.h"
 #import "../Job.h"
 #import "../TempFile.h"
+#import "../NodeLocator.h"
 #import "../../log.h"
 
 @implementation SvgoWorker
@@ -32,16 +33,10 @@
         temp.path
     ];
 
-    NSFileManager *fm = [NSFileManager defaultManager];
-    NSString *nodePath1 = @"/usr/local/bin/node";
-    NSString *nodePath2 = @"/opt/homebrew/bin/node";
-    NSString *nodePath;
-    if ([fm isExecutableFileAtPath:nodePath1]) {
-        nodePath = nodePath1;
-    } else if ([fm isExecutableFileAtPath:nodePath2]) {
-        nodePath = nodePath2;
-    } else {
-        IOWarn(@"Node not installed at %@", nodePath1);
+    NSString *nodePath = IONodePath();
+    if (!nodePath) {
+        IOWarn(@"Node.js not found; SVGO needs it");
+        [job setError:NSLocalizedString(@"SVGO needs Node.js, which wasn't found. Install it, or choose it in Settings.", @"tooltip")];
         return NO;
     }
 

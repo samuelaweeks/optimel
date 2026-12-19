@@ -572,6 +572,11 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
         printf("%s: %s -> %s (%.1f%% smaller)%s\n", name.fileSystemRepresentation,
                [fmt stringFromByteCount:before].UTF8String, [fmt stringFromByteCount:after].UTF8String,
                saved > 0 ? saved : 0, dest.UTF8String);
+        // Extra lines in the status are notes (CMYK, kept gain map, ...).
+        NSArray<NSString *> *lines = [job.statusText componentsSeparatedByString:@"\n"];
+        for (NSUInteger i = 1; i < lines.count; i++) {
+            printf("  note: %s\n", lines[i].UTF8String);
+        }
     }
     fflush(stdout);
     return failures ? 1 : 0;

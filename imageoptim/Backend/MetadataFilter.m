@@ -648,6 +648,19 @@ static BOOL IOJPEGTrailerIsMeaningful(NSData *data, NSArray<NSValue *> *segments
     return NO;
 }
 
+NSUInteger IOJPEGComponentCount(NSData *jpeg) {
+    NSMutableArray<NSValue *> *segments = [NSMutableArray new];
+    NSUInteger sos;
+    if (!IOJPEGParse(jpeg, segments, &sos)) return 0;
+    const uint8_t *b = jpeg.bytes;
+    for (NSValue *v in segments) {
+        IOJPEGSegment s = IOSeg(v);
+        BOOL isFrame = s.marker >= 0xC0 && s.marker <= 0xCF && s.marker != 0xC4 && s.marker != 0xC8 && s.marker != 0xCC;
+        if (isFrame && s.payloadLength >= 6) return b[s.payload + 5];
+    }
+    return 0;
+}
+
 BOOL IOJPEGHasSecondaryImages(NSData *jpeg) {
     NSMutableArray *segments = [NSMutableArray new];
     NSUInteger sos;

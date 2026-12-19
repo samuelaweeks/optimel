@@ -54,6 +54,7 @@
 @end
 
 @implementation Job {
+    BOOL isCMYK;
     BOOL preservePermissions;
     BOOL preserveDates;
 }
@@ -567,15 +568,27 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
     if (dest) {
         self.outputPath = dest;
         self.savedOutput = [source copyOfPath:dest size:source.byteSize];
-        [self setStatus:@"noopt" order:5 text:[NSString stringWithFormat:NSLocalizedString(@"Already optimal — copied unchanged to %@", @"tooltip"), [self displayPathOfOutput:dest]]];
+        [self setStatus:@"noopt" order:5 text:[self withNotes:[NSString stringWithFormat:NSLocalizedString(@"Already optimal — copied unchanged to %@", @"tooltip"), [self displayPathOfOutput:dest]]]];
     } else {
         [self setError:NSLocalizedString(@"Couldn't copy the file to the output folder", @"tooltip")];
     }
 }
 
+/// Adds things worth knowing about the file to its status tooltip.
+- (NSString *)withNotes:(NSString *)status {
+    NSMutableArray *notes = [NSMutableArray arrayWithObject:status];
+    if (self.metadataChanges & IOMetadataKeptGainMap) {
+        [notes addObject:NSLocalizedString(@"HDR gain map kept.", @"tooltip note")];
+    }
+    if (isCMYK) {
+        [notes addObject:NSLocalizedString(@"This is a CMYK image: fine for print, but some browsers and apps show it with wrong colors. Convert it to RGB for the web.", @"tooltip note")];
+    }
+    return [notes componentsJoinedByString:@"\n"];
+}
+
 - (void)setNooptStatus {
     [self setFileOptimized:nil]; // Needed to update 0% optimized display
-    [self setStatus:@"noopt" order:5 text:NSLocalizedString(@"File cannot be optimized any further", @"tooltip")];
+    [self setStatus:@"noopt" order:5 text:[self withNotes:NSLocalizedString(@"File cannot be optimized any further", @"tooltip")]];
     [self copyUnoptimizedToOutput];
     self.isDone = YES;
     [self stopAllWorkers];
@@ -588,9 +601,9 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         self.isDone = YES;
         [self stopAllWorkers];
         if (saved && [self writesSeparateOutput]) {
-            [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Optimized with %@ — saved to %@", @"tooltip"), bestToolName, [self displayPathOfOutput:self.outputPath]]];
+            [self setStatus:@"ok" order:7 text:[self withNotes:[NSString stringWithFormat:NSLocalizedString(@"Optimized with %@ — saved to %@", @"tooltip"), bestToolName, [self displayPathOfOutput:self.outputPath]]]];
         } else if (saved) {
-            [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Optimized successfully with %@", @"tooltip"), bestToolName]];
+            [self setStatus:@"ok" order:7 text:[self withNotes:[NSString stringWithFormat:NSLocalizedString(@"Optimized successfully with %@", @"tooltip"), bestToolName]]];
         } else {
             [self setError:NSLocalizedString(@"Optimized file could not be saved", @"tooltip")];
         }
@@ -751,6 +764,7 @@ static NSURL *IOSiblingTempURL(NSURL *target) {
         }
         break;
     case FILETYPE_JPEG:
+        isCMYK = IOJPEGComponentCount(fileData) == 4;
         if ([defs boolForKey:@"JpegOptimEnabled"]) [worker_list addObject:[[JpegoptimWorker alloc] initWithDefaults:defs file:self]];
         if ([defs boolForKey:@"JpegTranEnabled"]) [worker_list addObject:[[JpegtranWorker alloc] initWithDefaults:defs file:self]];
         break;

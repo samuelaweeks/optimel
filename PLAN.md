@@ -276,7 +276,14 @@ Grouped by what each one solves. **Bold** items are the highest value for the ef
   - **AdvPNG and Pngcrush** sit out when a colour profile is being kept. They used to "win" just by dropping it.
   - **WebP** keeps Exif/XMP only when every category is kept, because cwebp can't filter them. AVIF and JPEG XL are unchanged.
   - **CLI:** `--metadata profile,copyright,camera,location|all|none`.
-  - **Still to do in M3:** a CMYK warning (#96 family), and optionally baking rotation into JPEG pixels.
+- **M3 follow-up — done** (PR #5):
+  - CMYK JPEGs get a note in the tooltip and the CLI output. So do JPEGs whose HDR gain map was kept.
+  - Preferences is rebuilt in SwiftUI as "Settings":
+    - every tool is grouped by format and has a description, and WebP gets a toggle
+    - "Saving" options
+    - no leftover gaps
+  - SVGO finds Node.js (#200, #191) in Homebrew, MacPorts, nvm, Volta, fnm, asdf, mise, nodenv and the login shell's PATH. A custom path can be chosen. A missing Node.js is reported instead of failing silently.
+  - Baking rotation into JPEG pixels is left out on purpose: orientation is always kept now, so photos display correctly.
 
 ## Decisions (2026-12-14)
 

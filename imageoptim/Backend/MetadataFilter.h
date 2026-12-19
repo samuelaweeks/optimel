@@ -67,6 +67,10 @@ BOOL IOPNGIsAnimated(NSData *png);
 /// YES if the PNG has a chunk of this type before its image data.
 BOOL IOPNGHasChunk(NSData *png, const char *type);
 
+/// Number of colour components in a JPEG's frame header (1 gray, 3 colour,
+/// 4 CMYK/YCCK), or 0 if it can't be read.
+NSUInteger IOJPEGComponentCount(NSData *jpeg);
+
 /// YES for JPEGs carrying an HDR gain map or other secondary images (MPF,
 /// Ultra HDR, Motion Photos).
 BOOL IOJPEGHasSecondaryImages(NSData *jpeg);

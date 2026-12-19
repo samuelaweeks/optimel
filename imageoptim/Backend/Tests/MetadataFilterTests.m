@@ -199,6 +199,11 @@ static IOMetadataPolicy *IODefaultPolicy(void) {
     XCTAssertNil(IOFilterExif([NSData dataWithBytes:"MM\0*\xFF\xFF\xFF\xFF" length:8], IODefaultPolicy(), NULL));
 }
 
+- (void)testComponentCount {
+    XCTAssertEqual(IOJPEGComponentCount(IOEncode(CFSTR("public.jpeg"))), 3u);
+    XCTAssertEqual(IOJPEGComponentCount([NSData dataWithBytes:"\xFF\xD8" length:2]), 0u);
+}
+
 #pragma mark - PNG
 
 - (void)testPNGDefaultPolicy {
